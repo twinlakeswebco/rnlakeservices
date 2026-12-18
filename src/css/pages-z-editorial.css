@@ -63,3 +63,7 @@ h3 {font-size:clamp(1.55rem,2.8vw,2.1rem);}
 .crew-photos figure {margin:0;}
 @media(min-width:900px){.editorial-story .work__gallery img {max-height:420px;object-fit:cover;}}
 .site-nav__link,.nav-dropdown__link,.nav-dropdown__summary,.site-nav-toggle,.site-header__call,.sticky-bar__link {font-family:var(--font-body);font-weight:600;}
+
+/* A darker left-side veil keeps text readable over the bright lake sky. */
+.home .hero__media::after {background:linear-gradient(90deg,rgba(6,27,51,.78),rgba(6,27,51,.26) 78%),linear-gradient(0deg,rgba(6,27,51,.85),transparent 75%);}
+.home .hero__eyebrow {color:#e5d3ac;}
