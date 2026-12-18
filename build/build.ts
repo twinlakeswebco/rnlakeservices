@@ -70,6 +70,7 @@ function log(message: string): void {
 const PUBLISHED_ROUTES: { route: string; label: string; priority: string }[] =
   [
     { route: "/", label: "Home", priority: "1.0" },
+    { route: "/privacy-policy/", label: "Privacy Policy", priority: "0.3" },
     {
       route: "/lake-house-management-concierge/",
       label: "Lake House Management & Concierge",
@@ -598,7 +599,7 @@ function buildHead(
     `<meta name="twitter:card" content="summary_large_image">`,
     `<meta name="theme-color" content="#082744">`,
     `<link rel="icon" type="image/webp" href="/assets/projects/logo.webp">`,
-    `<link rel="preload" href="/assets/fonts/urbanist-var.woff2" as="font" type="font/woff2" crossorigin>`,
+    `<link rel="preload" href="/assets/fonts/cormorant-garamond-var.woff2" as="font" type="font/woff2" crossorigin>`,
     `<link rel="preload" href="/assets/fonts/inter-var.woff2" as="font" type="font/woff2" crossorigin>`,
   );
   if (hero) {

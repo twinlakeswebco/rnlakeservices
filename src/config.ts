@@ -23,7 +23,7 @@ export const siteConfig = {
   smsHref: "sms:+12702000551",
   email: "rnlakeservices@gmail.com",
   facebookUrl: "https://www.facebook.com/Roughnolinlakeservices/",
-  productionUrl: "https://rnlakeservices.com",
+  productionUrl: "https://roughnolinlakeservices.com",
   // GitHub Pages preview path. Source markup stays root-relative; the
   // build prefixes this in preview mode and omits it in production mode.
   basePath: "/rnlakeservices",
