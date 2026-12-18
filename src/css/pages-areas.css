@@ -1,0 +1,168 @@
+/* SERVICE AREAS */
+.areas__hero-grid { align-items: center; }
+.areas__hero-photo { margin: 0; }
+.areas__hero-photo img,
+.areas__lake-photo img {
+  display: block;
+  width: 100%;
+  height: auto;
+  border-radius: var(--radius-lg, 1rem);
+  object-fit: cover;
+}
+.areas__hero-photo img { aspect-ratio: 16 / 10; }
+.areas__actions {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.75rem;
+  margin-top: 1.5rem;
+}
+.areas__jump {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.5rem 1.25rem;
+  margin-top: 1.25rem;
+}
+.areas__jump a {
+  display: inline-flex;
+  align-items: center;
+  min-height: 44px;
+  font-weight: 600;
+}
+.areas__covered-card { align-self: start; }
+.areas__covered-card .btn { margin-top: 1rem; }
+.areas__lake { scroll-margin-top: 6rem; }
+.areas__lake-grid { align-items: start; margin-top: 2rem; }
+
+/* Interactive lake map (enhanced by lake-maps.ts; usable without JS) */
+.areas .lake-map {
+  position: relative;
+  margin: 0;
+  padding: 1rem;
+  background: var(--white, #fff);
+  border: 1px solid var(--mist, #eff5f6);
+  border-radius: var(--radius-lg, 1rem);
+  box-shadow: var(--shadow, 0 8px 24px rgb(8 39 68 / 0.08));
+}
+.areas .lake-map picture { display: block; }
+.areas .lake-map img {
+  display: block;
+  width: 100%;
+  height: auto;
+}
+.areas .lake-map figcaption {
+  margin-top: 0.75rem;
+  color: var(--slate, #40586b);
+  font-size: 0.9rem;
+}
+.areas__marker {
+  position: absolute;
+  left: var(--x, 50%);
+  top: var(--y, 50%);
+  transform: translate(-50%, -50%);
+  width: 44px;
+  height: 44px;
+  padding: 0;
+  border: 0;
+  background: transparent;
+  cursor: pointer;
+}
+.areas__marker::before {
+  content: "";
+  position: absolute;
+  inset: 50% auto auto 50%;
+  width: 14px;
+  height: 14px;
+  transform: translate(-50%, -50%);
+  border: 3px solid var(--white, #fff);
+  border-radius: 50%;
+  background: var(--lake-blue, #0a538d);
+  box-shadow: 0 1px 6px rgb(6 27 51 / 0.4);
+  transition: transform 160ms ease, background-color 160ms ease;
+}
+.areas__marker span {
+  position: absolute;
+  left: 50%;
+  bottom: calc(100% - 6px);
+  transform: translate(-50%, 4px);
+  padding: 0.25rem 0.55rem;
+  border-radius: 999px;
+  background: var(--navy-deep, #061b33);
+  color: var(--white, #fff);
+  font-size: 0.8rem;
+  font-weight: 600;
+  line-height: 1.2;
+  white-space: nowrap;
+  opacity: 0;
+  pointer-events: none;
+  transition: opacity 160ms ease, transform 160ms ease;
+  z-index: 2;
+}
+.areas__marker:hover span,
+.areas__marker:focus-visible span,
+.areas__marker.is-active span,
+.areas__marker[aria-pressed="true"] span {
+  opacity: 1;
+  transform: translate(-50%, 0);
+}
+.areas__marker:hover::before,
+.areas__marker:focus-visible::before,
+.areas__marker.is-active::before,
+.areas__marker[aria-pressed="true"]::before {
+  background: var(--sunrise, #ffa839);
+  transform: translate(-50%, -50%) scale(1.25);
+}
+.areas__marker:focus-visible {
+  outline: 3px solid var(--sunrise, #ffa839);
+  outline-offset: 2px;
+  border-radius: 50%;
+}
+
+.areas__communities {
+  display: grid;
+  grid-template-columns: repeat(auto-fill, minmax(9.5rem, 1fr));
+  gap: 0.5rem;
+  margin: 0 0 1.25rem;
+  padding: 0;
+  list-style: none;
+}
+.areas__communities li {
+  padding: 0.65rem 0.85rem;
+  border: 1px solid var(--mist, #eff5f6);
+  border-radius: var(--radius, 0.65rem);
+  background: var(--white, #fff);
+  color: var(--navy, #082744);
+  font-weight: 600;
+  transition: background-color 160ms ease, border-color 160ms ease, color 160ms ease;
+}
+.areas__communities li.is-active,
+.areas__communities li[aria-current="true"] {
+  border-color: var(--sunrise, #ffa839);
+  background: var(--navy, #082744);
+  color: var(--white, #fff);
+}
+.areas__lake-photo { margin: 2.5rem 0 0; }
+.areas__lake-photo img { max-height: 26rem; }
+.areas__lake-photo figcaption {
+  margin-top: 0.65rem;
+  color: var(--slate, #40586b);
+  font-size: 0.95rem;
+}
+.areas__address-cta { margin-bottom: 2rem; }
+.areas__steps {
+  display: grid;
+  gap: 1rem;
+}
+.areas__faq-wrap { max-width: 52rem; }
+.areas__faq-cta { margin-top: 1.5rem; }
+
+@media (min-width: 640px) {
+  .areas__steps { grid-template-columns: repeat(3, 1fr); }
+}
+@media (min-width: 900px) {
+  .areas__lake-photo img { max-height: 30rem; }
+}
+@media (prefers-reduced-motion: reduce) {
+  .areas__marker::before,
+  .areas__marker span,
+  .areas__communities li { transition: none; }
+}

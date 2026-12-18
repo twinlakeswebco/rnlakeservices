@@ -1,0 +1,164 @@
+<!DOCTYPE html>
+<!--
+  DRAFT TEMPLATE: resources article (seasonal guide). Do not publish as-is.
+  Reuse: copy this file to src/pages/resources/<slug>/index.html (or the
+  route agreed with Casey), replace every [BRACKET PLACEHOLDER], delete
+  the draft banner, then build.
+  Unpublished by design: the build only publishes src/pages, so files in
+  src/templates are excluded from the sitemap, the nav, and dist output.
+  Example below is a generic fall closing guide so the structure reads in
+  context. Verify every seasonal claim with Dylan before publishing.
+  No invented facts, prices, response times, or certifications.
+  Code by Twin Lakes Web Co.
+-->
+<html lang="en">
+<head>
+<!-- @include head -->
+<title>[ARTICLE TITLE] | Rough &amp; Nolin Lake Services</title>
+<meta name="description" content="[ARTICLE SUMMARY IN UNDER 155 CHARACTERS, WRITTEN FOR A LAKE HOUSE OWNER.]">
+<!-- @jsonld -->
+<!-- When publishing: add Article JSON-LD inline here with the real headline,
+     author, and publish and update dates. -->
+</head>
+<body>
+<div class="draft-banner" role="note">Draft template. Not published. Replace all bracket placeholders before use.</div>
+<!-- @include header -->
+<main id="main">
+
+  <!-- Article hero -->
+  <section class="section section--navy">
+    <div class="wrap">
+      <p class="eyebrow">Resources <span aria-hidden="true">·</span> [SEASON] guide</p>
+      <h1>[ARTICLE TITLE: example, Closing your lake house for winter]</h1>
+      <p class="lead">[STAND-FIRST: two sentences on who this guide helps and what they will get done. Example: A plain checklist for Rough River and Nolin River Lake owners who are done for the season and want the house, dock, and boat put to bed right.]</p>
+      <p class="byline">
+        <span>By <strong>[AUTHOR NAME: Dylan Mahurin]</strong>, {{businessName}}</span>
+        <span>Published <time datetime="[YYYY-MM-DD]">[MONTH DAY, YEAR]</time></span>
+        <span>Updated <time datetime="[YYYY-MM-DD]">[MONTH DAY, YEAR]</time></span>
+        <span>[READ TIME] minute read</span>
+      </p>
+      <figure class="photo-frame photo-frame--wide">
+        <picture><img src="/assets/projects/[ARTICLE-HERO-PHOTO].webp" alt="[Describe the real seasonal photo]" width="2048" height="1152" loading="eager" fetchpriority="high" data-responsive data-hero></picture>
+        <figcaption>[CAPTION: lake, community, or season shown, if Dylan wants a caption.]</figcaption>
+      </figure>
+      <p class="placeholder-note">[PHOTO: real seasonal photo from a Rough River or Nolin River Lake property. Set the real width and height.]</p>
+    </div>
+  </section>
+
+  <!-- Body with table of contents -->
+  <section class="section">
+    <div class="wrap split split--wide-text split--top">
+      <aside class="toc" aria-labelledby="toc-title">
+        <h2 class="toc__title" id="toc-title">In this guide</h2>
+        <ol>
+          <li><a href="#section-one">[SECTION 1 HEADING]</a></li>
+          <li><a href="#section-two">[SECTION 2 HEADING]</a></li>
+          <li><a href="#section-three">[SECTION 3 HEADING]</a></li>
+          <li><a href="#checklist">[SEASON] checklist</a></li>
+          <li><a href="#when-to-call">When to call us</a></li>
+        </ol>
+        <p class="form__note">Short on time? Send us the list and we will handle the closing for you.</p>
+        <p><a class="btn btn--primary btn--small" href="/request-a-consultation/">Request a consultation</a></p>
+      </aside>
+
+      <article class="prose split__content">
+        <p>[OPENING PARAGRAPH: the seasonal moment and why it matters at the lake. Write like Dylan talking to an owner, plain and direct.]</p>
+        <p>[SECOND PARAGRAPH: what this guide covers and what it does not. Link the matching service page here with a natural anchor, for example <a href="/lake-house-management-concierge/">lake house management and concierge</a>.]</p>
+
+        <h2 id="section-one">[SECTION 1 HEADING: example, Inside the house]</h2>
+        <p>[SECTION COPY: short paragraphs, concrete steps, no invented facts.]</p>
+        <ul class="checklist">
+          <li><strong>[TASK 1]</strong> [why it matters]</li>
+          <li><strong>[TASK 2]</strong> [why it matters]</li>
+          <li><strong>[TASK 3]</strong> [why it matters]</li>
+        </ul>
+
+        <h2 id="section-two">[SECTION 2 HEADING: example, Dock, boat, and shoreline]</h2>
+        <p>[SECTION COPY. Confirm dock and boat guidance with Dylan. Lake level and marina rules change, so link or cite the source if the article states them.]</p>
+        <figure class="photo-frame photo-frame--landscape">
+          <picture><img src="/assets/projects/[IN-ARTICLE-PHOTO].webp" alt="[Describe the real photo]" width="1200" height="800" loading="lazy" data-responsive></picture>
+          <figcaption>[CAPTION]</figcaption>
+        </figure>
+        <p class="placeholder-note">[PHOTO: in-article photo for this section, or delete the figure.]</p>
+
+        <blockquote class="pull-quote">
+          <p>[PULL QUOTE: the one line an owner should remember, in Dylan's words.]</p>
+          <cite>[ATTRIBUTION]</cite>
+        </blockquote>
+
+        <h2 id="section-three">[SECTION 3 HEADING: example, Outside and systems]</h2>
+        <p>[SECTION COPY: roof, gutters, HVAC, water, pests, security. Flag anything that needs a licensed trade instead of DIY advice.]</p>
+
+        <h2 id="checklist">[SEASON] checklist</h2>
+        <p>Print this list or send it to us and we will work through it at your place.</p>
+        <div class="table-wrap">
+          <table class="table">
+            <caption>[SEASON] closing checklist for lake house owners</caption>
+            <thead>
+              <tr><th scope="col">Area</th><th scope="col">Task</th><th scope="col">Done</th></tr>
+            </thead>
+            <tbody>
+              <tr><th scope="row">House</th><td>[TASK]</td><td>[ ]</td></tr>
+              <tr><th scope="row">Dock and boat</th><td>[TASK]</td><td>[ ]</td></tr>
+              <tr><th scope="row">Outside</th><td>[TASK]</td><td>[ ]</td></tr>
+              <tr><th scope="row">Systems</th><td>[TASK]</td><td>[ ]</td></tr>
+            </tbody>
+          </table>
+        </div>
+
+        <h2 id="when-to-call">When to call us</h2>
+        <p>[CLOSING COPY: the honest line between a weekend of owner work and handing it to the team. Small requests are welcome. These guides are examples, not limits, of what we can handle.]</p>
+        <p class="placeholder-note">[CONFIRM WITH DYLAN: every seasonal recommendation in this article, plus any lake specific rules, dates, or water level claims.]</p>
+      </article>
+    </div>
+  </section>
+
+  <!-- Related services CTA -->
+  <section class="section section--mist">
+    <div class="wrap">
+      <div class="cta-banner">
+        <div class="cta-banner__inner">
+          <div>
+            <p class="eyebrow">Related services</p>
+            <h2>Want this handled at your place?</h2>
+            <p>[ONE SENTENCE TYING THE GUIDE TO THE SERVICE. Example: Our team closes Rough River and Nolin River Lake homes every fall, then keeps an eye on them all winter.]</p>
+            <p class="cta-banner__note">Serving Rough River and Nolin River Lake. Small requests welcome.</p>
+          </div>
+          <div class="cta-banner__actions btn-row">
+            <a class="btn btn--primary" href="/request-a-consultation/">Request a consultation</a>
+            <a class="btn btn--ghost" href="{{phoneHref}}">Call {{phoneDisplay}}</a>
+          </div>
+        </div>
+      </div>
+
+      <div class="section-head" style="margin-top: clamp(2.5rem, 6vw, 4rem);">
+        <p class="eyebrow">Keep reading</p>
+        <h2>Related guides and services</h2>
+      </div>
+      <div class="card-grid card-grid--3">
+        <article class="card">
+          <p class="card__kicker">[SEASON] guide</p>
+          <h3 class="card__title"><a href="[RELATED-ARTICLE-URL]">[RELATED ARTICLE TITLE]</a></h3>
+          <p>[ONE LINE SUMMARY]</p>
+          <p class="card__link"><a class="text-link" href="[RELATED-ARTICLE-URL]">Read the guide</a></p>
+        </article>
+        <article class="service-card">
+          <h3 class="service-card__title"><a href="/lake-house-management-concierge/">Management and concierge</a></h3>
+          <p>Property checks and arrival prep, all season long.</p>
+          <p class="service-card__link"><a class="text-link" href="/lake-house-management-concierge/">How management works</a></p>
+        </article>
+        <article class="service-card">
+          <h3 class="service-card__title"><a href="/property-maintenance/">Property maintenance</a></h3>
+          <p>The repairs and upkeep this guide turns up.</p>
+          <p class="service-card__link"><a class="text-link" href="/property-maintenance/">See maintenance</a></p>
+        </article>
+      </div>
+    </div>
+  </section>
+
+  <!-- @include closing-cta -->
+</main>
+<!-- @include footer -->
+<!-- @include sticky-bar -->
+</body>
+</html>

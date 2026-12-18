@@ -1,0 +1,212 @@
+<!DOCTYPE html>
+<!--
+  DRAFT TEMPLATE: lake landing page. Do not publish as-is.
+  Reuse: copy this file to src/pages/<route>/index.html, replace every
+  [BRACKET PLACEHOLDER], delete the draft banner, then build.
+  Unpublished by design: the build only publishes src/pages, so files in
+  src/templates are excluded from the sitemap, the nav, and dist output.
+  Example below is filled generically for one lake so the structure reads
+  in context. Swap in the real lake name, communities, photos, and facts.
+  Code by Twin Lakes Web Co.
+-->
+<html lang="en">
+<head>
+<!-- @include head -->
+<title>[LAKE NAME] Lake House Management | Rough &amp; Nolin</title>
+<meta name="description" content="Lake house management and concierge care for [LAKE NAME] owners. Property checks, arrival prep, and one local team watching your place.">
+<!-- @jsonld -->
+</head>
+<body>
+<div class="draft-banner" role="note">Draft template. Not published. Replace all bracket placeholders before use.</div>
+<!-- @include header -->
+<main id="main">
+
+  <!-- Hero -->
+  <section class="section section--navy">
+    <div class="wrap split">
+      <div class="split__content">
+        <p class="eyebrow">[LAKE NAME], Kentucky</p>
+        <h1>Lake house management for [LAKE NAME] owners</h1>
+        <p class="lead">Your place on [LAKE NAME], looked after by one local team. Property checks, arrival prep, cleaning, and the small jobs that pile up between visits, handled before you pull into the driveway.</p>
+        <div class="btn-row">
+          <a class="btn btn--primary" href="/request-a-consultation/">Request a consultation</a>
+          <a class="btn btn--ghost" href="{{phoneHref}}">Call {{phoneDisplay}}</a>
+        </div>
+        <p class="placeholder-note">[PHOTO: hero photo of a real [LAKE NAME] home, dock, or shoreline at golden hour. Replace the example image and alt text.]</p>
+      </div>
+      <figure class="split__media photo-frame">
+        <picture><img src="/assets/projects/rough-river-sunset.webp" alt="[Describe the real photo: shoreline, home, or dock on LAKE NAME]" width="2048" height="1152" loading="eager" fetchpriority="high" data-responsive data-hero></picture>
+        <figcaption>[CAPTION: where this photo was taken on LAKE NAME, if Dylan wants a caption.]</figcaption>
+      </figure>
+    </div>
+  </section>
+
+  <!-- Management intro -->
+  <section class="section">
+    <div class="wrap split">
+      <figure class="split__media photo-frame photo-frame--landscape">
+        <picture><img src="/assets/projects/lake-boat.webp" alt="[Describe the real photo]" width="1000" height="500" loading="lazy" data-responsive></picture>
+      </figure>
+      <div class="split__content">
+        <p class="eyebrow">Management and concierge first</p>
+        <h2>One team watching your [LAKE NAME] place</h2>
+        <p class="lead">Most [LAKE NAME] owners do not live here full time. That gap between visits is where small problems grow: a leak nobody sees, a dock line that gives way, a fridge left running after checkout.</p>
+        <p>Rough &amp; Nolin Lake Services closes that gap. Dylan Mahurin and the team check the property, prep it for your arrival, and handle the work in between, so the house is ready when you are and looked after when you are not.</p>
+        <ul class="checklist">
+          <li><strong>Regular property checks</strong> with photo updates sent to you.</li>
+          <li><strong>Arrival prep</strong> so the house, dock, and boat are ready when you get here.</li>
+          <li><strong>Cleaning and turnover</strong> between family visits and guests.</li>
+          <li><strong>Small requests welcome.</strong> If it matters to your place, ask.</li>
+        </ul>
+        <p class="placeholder-note">[CONFIRM WITH DYLAN: check frequency, photo update format, and approval process for repairs on this lake.]</p>
+      </div>
+    </div>
+  </section>
+
+  <!-- Communities -->
+  <section class="section section--mist">
+    <div class="wrap">
+      <div class="section-head">
+        <p class="eyebrow">Communities we serve</p>
+        <h2>[LAKE NAME] communities</h2>
+        <p class="lead">We look after homes across [LAKE NAME]. Do not see your community below? Call {{phoneDisplay}} and ask. If we can get to your place, we will tell you straight.</p>
+      </div>
+      <div class="lake-map" data-lake-map>
+        <figure class="lake-map__figure">
+          <picture><img class="lake-map__outline" src="/assets/projects/[LAKE-OUTLINE-IMAGE].webp" alt="Outline map of [LAKE NAME] with community markers" width="1000" height="953" loading="lazy" data-responsive></picture>
+          <!-- One marker button per community. Set --x and --y as percentages
+               over the outline image. Confirm positions with Dylan. -->
+          <button type="button" class="lake-map__marker" data-community="[community-slug-1]" style="--x:32%;--y:44%" aria-pressed="false" aria-label="[COMMUNITY 1]"><span class="lake-map__marker-label">[COMMUNITY 1]</span></button>
+          <button type="button" class="lake-map__marker" data-community="[community-slug-2]" style="--x:58%;--y:36%" aria-pressed="false" aria-label="[COMMUNITY 2]"><span class="lake-map__marker-label">[COMMUNITY 2]</span></button>
+          <button type="button" class="lake-map__marker" data-community="[community-slug-3]" style="--x:71%;--y:62%" aria-pressed="false" aria-label="[COMMUNITY 3]"><span class="lake-map__marker-label">[COMMUNITY 3]</span></button>
+          <figcaption>[LAKE NAME] service communities. Select a marker or a name to see details.</figcaption>
+        </figure>
+        <div class="lake-map__panel">
+          <h3>Pick a community</h3>
+          <p class="lake-map__status" data-lake-map-status aria-live="polite">Select a community to see how we help owners there.</p>
+          <ul class="community-list">
+            <li><button type="button" data-community="[community-slug-1]" aria-pressed="false">[COMMUNITY 1]</button></li>
+            <li><button type="button" data-community="[community-slug-2]" aria-pressed="false">[COMMUNITY 2]</button></li>
+            <li><button type="button" data-community="[community-slug-3]" aria-pressed="false">[COMMUNITY 3]</button></li>
+            <li><button type="button" data-community="[community-slug-4]" aria-pressed="false">[COMMUNITY 4]</button></li>
+          </ul>
+          <p class="placeholder-note">[CONFIRM WITH DYLAN: full community list for this lake, marker positions on the outline image, and one or two lines about each community.]</p>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- Services -->
+  <section class="section">
+    <div class="wrap">
+      <div class="section-head section-head--split">
+        <div>
+          <p class="eyebrow">What we handle</p>
+          <h2>Care for the whole property</h2>
+        </div>
+        <p class="lead">Management and concierge work comes first. Maintenance and improvements sit behind it, ready when your place needs them. These are examples, not limits.</p>
+      </div>
+      <div class="card-grid card-grid--3">
+        <article class="service-card">
+          <span class="service-card__number">01</span>
+          <h3 class="service-card__title"><a href="/lake-house-management-concierge/">Management and concierge</a></h3>
+          <p>Property checks, arrival prep, guest turnover, and one point of contact for everything at your [LAKE NAME] home.</p>
+          <p class="service-card__link"><a class="text-link" href="/lake-house-management-concierge/">How management works</a></p>
+        </article>
+        <article class="service-card">
+          <span class="service-card__number">02</span>
+          <h3 class="service-card__title"><a href="/property-maintenance/">Property maintenance</a></h3>
+          <p>Repairs, seasonal upkeep, dock and shoreline attention, and the small jobs that keep a lake house sound.</p>
+          <p class="service-card__link"><a class="text-link" href="/property-maintenance/">See maintenance</a></p>
+        </article>
+        <article class="service-card">
+          <span class="service-card__number">03</span>
+          <h3 class="service-card__title"><a href="/property-improvements-construction/">Improvements and construction</a></h3>
+          <p>Decks, roofing, siding, and bigger projects, planned and finished by the same team that watches your place.</p>
+          <p class="service-card__link"><a class="text-link" href="/property-improvements-construction/">See improvements</a></p>
+        </article>
+      </div>
+    </div>
+  </section>
+
+  <!-- Testimonials slot -->
+  <section class="section section--mist">
+    <div class="wrap">
+      <div class="section-head section-head--center">
+        <p class="eyebrow eyebrow--center">Owners on [LAKE NAME]</p>
+        <h2>What [LAKE NAME] owners say</h2>
+      </div>
+      <div data-testimonial-slider>
+        <div class="testimonial-slider__viewport">
+          <div class="testimonial-slider__track" data-testimonial-track>
+            <div class="testimonial-slider__slide" data-testimonial-slide>
+              <figure class="testimonial">
+                <blockquote><p>[TESTIMONIAL FROM OUT-OF-TOWN OWNER]</p></blockquote>
+                <figcaption>
+                  <span class="testimonial__name">[OWNER NAME OR INITIALS]</span>
+                  [COMMUNITY], [LAKE NAME] <span aria-hidden="true">·</span> via <a href="{{facebookUrl}}">Facebook</a>
+                </figcaption>
+              </figure>
+            </div>
+            <div class="testimonial-slider__slide" data-testimonial-slide>
+              <figure class="testimonial">
+                <blockquote><p>[SECOND TESTIMONIAL, VERBATIM, WITH PERMISSION]</p></blockquote>
+                <figcaption>
+                  <span class="testimonial__name">[OWNER NAME OR INITIALS]</span>
+                  [COMMUNITY], [LAKE NAME] <span aria-hidden="true">·</span> via <a href="{{facebookUrl}}">Facebook</a>
+                </figcaption>
+              </figure>
+            </div>
+          </div>
+        </div>
+        <div class="testimonial-slider__controls" data-testimonial-controls>
+          <div class="testimonial-slider__dots" data-testimonial-dots></div>
+          <div class="testimonial-slider__buttons">
+            <button type="button" class="testimonial-slider__btn" data-testimonial-prev aria-label="Previous testimonial">
+              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M15 5l-7 7 7 7"/></svg>
+            </button>
+            <button type="button" class="testimonial-slider__btn" data-testimonial-next aria-label="Next testimonial">
+              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M9 5l7 7-7 7"/></svg>
+            </button>
+          </div>
+        </div>
+      </div>
+      <p class="placeholder-note">[CONFIRM WITH DYLAN: which testimonials run on this lake page. Use verbatim quotes only, credited via Facebook.]</p>
+    </div>
+  </section>
+
+  <!-- FAQ -->
+  <section class="section">
+    <div class="wrap">
+      <div class="section-head">
+        <p class="eyebrow">Questions</p>
+        <h2>[LAKE NAME] owner questions</h2>
+      </div>
+      <div class="faq">
+        <details>
+          <summary>How often do you check on my [LAKE NAME] home?</summary>
+          <div class="faq__answer"><p>[ANSWER FROM DYLAN: check schedule options and what each check covers. Do not invent a frequency.]</p></div>
+        </details>
+        <details>
+          <summary>How do I get updates when I am not there?</summary>
+          <div class="faq__answer"><p>[ANSWER FROM DYLAN: photo updates, texts, or reports, and how approvals for repairs work.]</p></div>
+        </details>
+        <details>
+          <summary>Can you get the house ready before we arrive?</summary>
+          <div class="faq__answer"><p>Yes. Tell us when you are coming and what you need ready. [CONFIRM WITH DYLAN: arrival prep list, boat launching, groceries, and lead time.]</p></div>
+        </details>
+        <details>
+          <summary>What if something breaks between visits?</summary>
+          <div class="faq__answer"><p>[ANSWER FROM DYLAN: how issues are reported, what gets fixed right away, and what waits for owner approval.]</p></div>
+        </details>
+      </div>
+      <!-- When publishing: add FAQPage JSON-LD inline here, matching the visible FAQ word for word. -->
+    </div>
+  </section>
+
+  <!-- @include closing-cta -->
+</main>
+<!-- @include footer -->
+<!-- @include sticky-bar -->
+</body>
+</html>

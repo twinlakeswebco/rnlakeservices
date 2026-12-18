@@ -1,0 +1,45 @@
+/* ABOUT */
+.about__hero-grid{align-items:center;gap:2.5rem}
+.about__hero-actions{display:flex;flex-wrap:wrap;gap:.75rem;margin-top:1.5rem}
+.about__hero-note{margin-top:1rem}
+.about__photo-slot{
+  aspect-ratio:4/5;max-height:560px;width:100%;
+  display:flex;flex-direction:column;align-items:center;justify-content:center;gap:1rem;
+  text-align:center;padding:2rem;border:2px dashed var(--ridge-blue,#3A689B);
+  border-radius:1rem;background:var(--mist,#EFF5F6);color:var(--slate,#40586B);
+}
+.about__photo-icon{width:72px;height:72px;color:var(--ridge-blue,#3A689B)}
+.about__photo-caption{margin:0;font-weight:600;color:var(--navy,#082744)}
+.about__figure{margin:0}
+.about__figure img{width:100%;height:auto;display:block;border-radius:1rem;object-fit:cover}
+.about__figure figcaption{margin-top:.6rem;font-size:.92rem;color:var(--slate,#40586B)}
+.about__story,.about__local,.about__proof{align-items:center;gap:2.5rem}
+.about__values-lead{max-width:44rem}
+.about__values,.about__how{display:grid;gap:1rem;margin-top:2rem}
+.about__value{background:var(--white,#fff);color:var(--slate,#40586B)}
+.about__value h3{color:var(--navy,#082744)}
+.about__how-note{margin-top:1.5rem;max-width:48rem}
+.about__team{display:grid;gap:1rem;margin-top:2rem}
+.about__member{display:flex;flex-direction:column;gap:.35rem}
+.about__member h3{margin-bottom:0}
+.about__member-photo{
+  aspect-ratio:4/5;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:.75rem;
+  text-align:center;padding:1.25rem;margin-bottom:.75rem;border:2px dashed var(--ridge-blue,#3A689B);
+  border-radius:.75rem;background:var(--white,#fff);color:var(--slate,#40586B);
+}
+.about__member-photo .about__photo-icon{width:52px;height:52px}
+.about__member-role{margin:0;font-weight:700;color:var(--lake-blue,#0A538D);text-transform:uppercase;letter-spacing:.04em;font-size:.85rem}
+.about__team-note{margin-top:1.25rem}
+.about .placeholder-note{overflow-wrap:anywhere}
+@media (min-width:640px){
+  .about__values,.about__how{grid-template-columns:repeat(2,1fr)}
+  .about__team{grid-template-columns:repeat(2,1fr)}
+}
+@media (min-width:900px){
+  .about__values{grid-template-columns:repeat(4,1fr)}
+  .about__how{grid-template-columns:repeat(3,1fr)}
+  .about__team{grid-template-columns:repeat(auto-fit,minmax(240px,320px))}
+}
+@media (prefers-reduced-motion:reduce){
+  .about *{transition:none!important;animation:none!important}
+}

@@ -1,0 +1,248 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<!-- @include head -->
+<title>Request a Consultation | Rough &amp; Nolin Lake Services</title>
+<meta name="description" content="No job is too small. Request a consultation for lake house management, concierge, cleaning or maintenance at Rough River or Nolin Lake, Kentucky.">
+<!-- @jsonld -->
+<script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@type": "FAQPage",
+  "mainEntity": [
+    {
+      "@type": "Question",
+      "name": "Is my request too small to send?",
+      "acceptedAnswer": { "@type": "Answer", "text": "No. No job is too small. One errand or year-round care, start here." }
+    },
+    {
+      "@type": "Question",
+      "name": "What if I am not sure which service I need?",
+      "acceptedAnswer": { "@type": "Answer", "text": "Pick the closest option, choose Something else, or describe it in the message field. The service lists on this site are examples, not limits." }
+    },
+    {
+      "@type": "Question",
+      "name": "Can I add photos of the property or the job?",
+      "acceptedAnswer": { "@type": "Answer", "text": "Yes. The form accepts up to 5 photos in JPEG, PNG, WebP, or HEIC format, up to 10 MB in total. Photos are optional." }
+    },
+    {
+      "@type": "Question",
+      "name": "Can I call or text instead of using the form?",
+      "acceptedAnswer": { "@type": "Answer", "text": "Yes. Call or text {{phoneDisplay}}, or email {{email}}." }
+    }
+  ]
+}
+</script>
+</head>
+<body>
+<!-- @include header -->
+<main id="main" class="consultation">
+  <!-- Code by Twin Lakes Web Co. -->
+
+  <section class="section consultation__hero">
+    <div class="wrap">
+      <p class="eyebrow">Request a consultation</p>
+      <h1>No job is too small. One errand or year-round care, start here.</h1>
+      <p class="lead">Tell Dylan Mahurin what your lake house needs at Rough River Lake or Nolin River Lake, Kentucky. A property check, weekend prep, cleaning, boat help, maintenance, a repair, or something else entirely. Small requests are welcome.</p>
+    </div>
+  </section>
+
+  <section class="section consultation__main">
+    <div class="wrap consultation__layout">
+
+      <div class="consultation__form-wrap">
+        <div class="consultation__preview" data-form-preview-notice>
+          <p><strong>Preview only, nothing is sent.</strong> This form is shown for review while the site is in preview. To reach Dylan now, call or text <a href="{{phoneHref}}">{{phoneDisplay}}</a>.</p>
+        </div>
+
+        <div class="consultation__summary" data-form-summary tabindex="-1" hidden></div>
+        <p class="consultation__status" data-form-loading role="status" aria-live="polite" hidden>Sending your request. Please wait.</p>
+        <div class="consultation__status consultation__status--success" data-form-success role="status" aria-live="polite" hidden></div>
+        <div class="consultation__status consultation__status--error" data-form-error role="alert" aria-live="assertive" hidden></div>
+
+        <form class="consultation__form" data-consultation-form action="#" method="post" enctype="multipart/form-data" novalidate>
+          <p class="consultation__required-note">Fields marked <span aria-hidden="true">*</span> are required.</p>
+
+          <div class="consultation__field">
+            <label for="consult-name">Your name <span aria-hidden="true">*</span></label>
+            <input id="consult-name" name="name" type="text" autocomplete="name" required aria-describedby="error-consult-name">
+            <p class="consultation__error" id="error-consult-name" hidden></p>
+          </div>
+
+          <fieldset class="consultation__field" aria-describedby="error-consult-lake">
+            <legend>Which lake is your property on? <span aria-hidden="true">*</span></legend>
+            <div class="consultation__choices">
+              <label class="consultation__choice"><input type="radio" name="lake" value="Rough River" required> Rough River</label>
+              <label class="consultation__choice"><input type="radio" name="lake" value="Nolin River" required> Nolin River</label>
+              <label class="consultation__choice"><input type="radio" name="lake" value="Nearby / unsure" required> Nearby / unsure</label>
+              <label class="consultation__choice"><input type="radio" name="lake" value="Other" required> Other</label>
+            </div>
+            <p class="consultation__error" id="error-consult-lake" hidden></p>
+          </fieldset>
+
+          <fieldset class="consultation__field" aria-describedby="error-consult-reply">
+            <legend>Preferred reply <span aria-hidden="true">*</span></legend>
+            <div class="consultation__choices">
+              <label class="consultation__choice"><input type="radio" name="preferredReply" value="Call" required> Call</label>
+              <label class="consultation__choice"><input type="radio" name="preferredReply" value="Text" required> Text</label>
+              <label class="consultation__choice"><input type="radio" name="preferredReply" value="Email" required> Email</label>
+            </div>
+            <p class="consultation__error" id="error-consult-reply" hidden></p>
+          </fieldset>
+
+          <div class="consultation__row">
+            <div class="consultation__field">
+              <label for="consult-phone">Phone</label>
+              <p class="consultation__hint" id="hint-consult-phone">Required if you picked call or text.</p>
+              <input id="consult-phone" name="phone" type="tel" autocomplete="tel" inputmode="tel" aria-describedby="hint-consult-phone error-consult-phone">
+              <p class="consultation__error" id="error-consult-phone" hidden></p>
+            </div>
+            <div class="consultation__field">
+              <label for="consult-email">Email</label>
+              <p class="consultation__hint" id="hint-consult-email">Required if you picked email.</p>
+              <input id="consult-email" name="email" type="email" autocomplete="email" inputmode="email" aria-describedby="hint-consult-email error-consult-email">
+              <p class="consultation__error" id="error-consult-email" hidden></p>
+            </div>
+          </div>
+
+          <div class="consultation__field">
+            <label for="consult-address">Property address</label>
+            <p class="consultation__hint" id="hint-consult-address">Street address and town help Dylan place the property. A general area is fine to start.</p>
+            <input id="consult-address" name="propertyAddress" type="text" autocomplete="street-address" aria-describedby="hint-consult-address">
+          </div>
+
+          <fieldset class="consultation__field" aria-describedby="hint-consult-needs error-consult-needs">
+            <legend>What do you need?</legend>
+            <p class="consultation__hint" id="hint-consult-needs">Pick all that apply, or describe it in the message below. Examples, not limits.</p>
+            <div class="consultation__choices consultation__choices--stack">
+              <label class="consultation__choice"><input type="checkbox" name="needs" value="Property checks / management"> Property checks / management</label>
+              <label class="consultation__choice"><input type="checkbox" name="needs" value="Concierge / pre-arrival"> Concierge / pre-arrival</label>
+              <label class="consultation__choice"><input type="checkbox" name="needs" value="Cleaning"> Cleaning</label>
+              <label class="consultation__choice"><input type="checkbox" name="needs" value="Boat launching or fueling"> Boat launching or fueling</label>
+              <label class="consultation__choice"><input type="checkbox" name="needs" value="Maintenance"> Maintenance</label>
+              <label class="consultation__choice"><input type="checkbox" name="needs" value="Repairs, renovations or construction"> Repairs, renovations or construction</label>
+              <label class="consultation__choice"><input type="checkbox" name="needs" value="Something else"> Something else</label>
+            </div>
+            <p class="consultation__error" id="error-consult-needs" hidden></p>
+          </fieldset>
+
+          <div class="consultation__row">
+            <fieldset class="consultation__field">
+              <legend>One-time or ongoing?</legend>
+              <div class="consultation__choices">
+                <label class="consultation__choice"><input type="radio" name="frequency" value="One-time"> One-time</label>
+                <label class="consultation__choice"><input type="radio" name="frequency" value="Ongoing"> Ongoing</label>
+                <label class="consultation__choice"><input type="radio" name="frequency" value="Not sure yet"> Not sure yet</label>
+              </div>
+            </fieldset>
+            <div class="consultation__field">
+              <label for="consult-timing">Timing</label>
+              <select id="consult-timing" name="timing">
+                <option value="">Select timing</option>
+                <option value="As soon as possible">As soon as possible</option>
+                <option value="In the next few days">In the next few days</option>
+                <option value="In the next few weeks">In the next few weeks</option>
+                <option value="A specific date">A specific date (note it in your message)</option>
+                <option value="Ongoing / recurring">Ongoing / recurring</option>
+                <option value="No set date yet">No set date yet</option>
+              </select>
+            </div>
+          </div>
+
+          <div class="consultation__field">
+            <label for="consult-message">Message</label>
+            <p class="consultation__hint" id="hint-consult-message">Tell Dylan about the house and what you need. Required if you did not pick an option above.</p>
+            <textarea id="consult-message" name="message" rows="6" aria-describedby="hint-consult-message error-consult-message"></textarea>
+            <p class="consultation__error" id="error-consult-message" hidden></p>
+          </div>
+
+          <div class="consultation__field">
+            <label for="consult-photos">Photos (optional)</label>
+            <p class="consultation__hint" id="hint-consult-photos">Up to 5 photos, 10 MB total. JPEG, PNG, WebP, or HEIC. Photos of the job or the property help.</p>
+            <input id="consult-photos" name="photos" type="file" accept="image/jpeg,image/png,image/webp,image/heic,.jpg,.jpeg,.png,.webp,.heic" multiple aria-describedby="hint-consult-photos error-consult-photos">
+            <p class="consultation__error" id="error-consult-photos" hidden></p>
+          </div>
+
+          <div class="consultation__field">
+            <label for="consult-heard">How did you hear about us? (optional)</label>
+            <select id="consult-heard" name="heardAbout">
+              <option value="">Select one</option>
+              <option value="Facebook">Facebook</option>
+              <option value="Google search">Google search</option>
+              <option value="Referral from a friend or neighbor">Referral from a friend or neighbor</option>
+              <option value="Saw the team at the lake">Saw the team at the lake</option>
+              <option value="Other">Other</option>
+            </select>
+          </div>
+
+          <button class="btn btn--primary consultation__submit" type="submit" data-form-submit>Send consultation request</button>
+          <p class="consultation__fallback">Rather talk it through? Call or text <a href="{{phoneHref}}">{{phoneDisplay}}</a>, or email <a href="mailto:{{email}}">{{email}}</a>.</p>
+          <noscript>
+            <p class="consultation__fallback">This form needs JavaScript to send. Call or text {{phoneDisplay}} or email {{email}} and Dylan will take it from there.</p>
+          </noscript>
+        </form>
+      </div>
+
+      <aside class="consultation__aside">
+        <div class="card consultation__contact-card">
+          <h2>Call or text Dylan</h2>
+          <p>One person to call for everything, from a storm check to weekend prep.</p>
+          <div class="consultation__contact-actions">
+            <a class="btn btn--primary" href="{{phoneHref}}">Call {{phoneDisplay}}</a>
+            <a class="btn btn--ghost" href="{{smsHref}}">Text {{phoneDisplay}}</a>
+          </div>
+          <p>Email: <a href="mailto:{{email}}">{{email}}</a></p>
+          <p>Follow along on <a href="{{facebookUrl}}">Facebook</a>.</p>
+        </div>
+
+        <div class="card">
+          <h2>What happens next</h2>
+          <ol class="consultation__steps">
+            <li><strong>You send the request.</strong> Share which lake, what you need, and how you prefer to hear back. Photos help if you have them.</li>
+            <li><strong>Dylan reviews it.</strong> He looks over the details of your property and what you are asking for.</li>
+            <li><strong>You talk it through.</strong> Dylan replies by your preferred method, call, text, or email, so you can go over the house, the timing, and any questions.</li>
+            <li><strong>Next steps are agreed together.</strong> Whether it is one errand or year-round care, you settle on what gets done and how property access and updates will work.</li>
+          </ol>
+          <p>Not sure how to describe what you need? Pick the closest option on the form and say the rest in the message. The lists here are examples, not limits.</p>
+        </div>
+
+        <figure class="consultation__figure">
+          <picture><img src="/assets/projects/porch.webp" alt="A finished lake house porch" width="900" height="1200" loading="lazy" data-responsive></picture>
+          <figcaption>Ready for the weekend, handled before you arrive.</figcaption>
+        </figure>
+      </aside>
+    </div>
+  </section>
+
+  <section class="section section--mist">
+    <div class="wrap consultation__faq-wrap">
+      <p class="eyebrow">Questions</p>
+      <h2>Before you send</h2>
+      <div class="faq">
+        <details>
+          <summary>Is my request too small to send?</summary>
+          <p>No. No job is too small. One errand or year-round care, start here.</p>
+        </details>
+        <details>
+          <summary>What if I am not sure which service I need?</summary>
+          <p>Pick the closest option, choose Something else, or describe it in the message field. The service lists on this site are examples, not limits.</p>
+        </details>
+        <details>
+          <summary>Can I add photos of the property or the job?</summary>
+          <p>Yes. The form accepts up to 5 photos in JPEG, PNG, WebP, or HEIC format, up to 10 MB in total. Photos are optional.</p>
+        </details>
+        <details>
+          <summary>Can I call or text instead of using the form?</summary>
+          <p>Yes. Call or text <a href="{{phoneHref}}">{{phoneDisplay}}</a>, or email <a href="mailto:{{email}}">{{email}}</a>.</p>
+        </details>
+      </div>
+      <p class="consultation__faq-note">Still deciding? Read about <a href="/lake-house-management-concierge/">lake house management and concierge</a> or meet <a href="/about-dylan-and-the-team/">Dylan and the team</a>.</p>
+    </div>
+  </section>
+
+  <!-- @include closing-cta -->
+</main>
+<!-- @include footer -->
+<!-- @include sticky-bar -->
+</body>
+</html>

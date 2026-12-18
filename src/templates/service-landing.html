@@ -1,0 +1,243 @@
+<!DOCTYPE html>
+<!--
+  DRAFT TEMPLATE: service landing page. Do not publish as-is.
+  Reuse for: property checks, concierge, cleaning, boat launching,
+  maintenance, roofing and decks. Copy this file to
+  src/pages/<route>/index.html, replace every [BRACKET PLACEHOLDER],
+  delete the draft banner, then build.
+  Unpublished by design: the build only publishes src/pages, so files in
+  src/templates are excluded from the sitemap, the nav, and dist output.
+  Example below is filled generically for property checks so the structure
+  reads in context. Keep management and concierge first in the framing,
+  even on trade services: this is care for the property, not contractor
+  first. Keep the examples, not limits line. Small requests welcome.
+  Code by Twin Lakes Web Co.
+-->
+<html lang="en">
+<head>
+<!-- @include head -->
+<title>[SERVICE NAME] at Rough River and Nolin Lake | Rough &amp; Nolin</title>
+<meta name="description" content="[SERVICE NAME] for Rough River and Nolin River Lake homes. [ONE PLAIN SENTENCE ON THE OUTCOME FOR THE OWNER.]">
+<!-- @jsonld -->
+</head>
+<body>
+<div class="draft-banner" role="note">Draft template. Not published. Replace all bracket placeholders before use.</div>
+<!-- @include header -->
+<main id="main">
+
+  <!-- Hero -->
+  <section class="section section--navy">
+    <div class="wrap split">
+      <div class="split__content">
+        <p class="eyebrow">[SERVICE CATEGORY: Management and concierge / Maintenance / Improvements]</p>
+        <h1>[SERVICE NAME] for Rough River and Nolin River Lake homes</h1>
+        <p class="lead">[ONE OR TWO SENTENCES: the outcome for the owner. Example: Regular property checks that catch small problems early and keep you posted with photos, so your lake house is never sitting unwatched.]</p>
+        <div class="btn-row">
+          <a class="btn btn--primary" href="/request-a-consultation/">Request a consultation</a>
+          <a class="btn btn--ghost" href="{{phoneHref}}">Call {{phoneDisplay}}</a>
+        </div>
+        <p><span class="badge badge--sunrise">Small requests welcome</span></p>
+      </div>
+      <figure class="split__media photo-frame">
+        <picture><img src="/assets/projects/[SERVICE-PHOTO].webp" alt="[Describe the real photo of this service being done]" width="1200" height="800" loading="eager" fetchpriority="high" data-responsive data-hero></picture>
+        <figcaption>[CAPTION: real job, lake, or community, if Dylan wants a caption.]</figcaption>
+      </figure>
+    </div>
+    <div class="wrap">
+      <p class="placeholder-note">[PHOTO: real photo of this service at a Rough River or Nolin River Lake property. No stock photos. Set the real width and height.]</p>
+    </div>
+  </section>
+
+  <!-- The problem -->
+  <section class="section">
+    <div class="wrap split split--reverse">
+      <figure class="split__media photo-frame photo-frame--landscape">
+        <picture><img src="/assets/projects/[SECOND-PHOTO].webp" alt="[Describe the real photo]" width="1200" height="800" loading="lazy" data-responsive></picture>
+      </figure>
+      <div class="split__content">
+        <p class="eyebrow">The problem</p>
+        <h2>[THE OWNER PROBLEM IN PLAIN WORDS]</h2>
+        <p class="lead">[Example: A lake house sits empty most of the month. A slow leak, a tripped breaker, or a dock taking on water can run for weeks before anyone notices, and the repair bill grows the whole time.]</p>
+        <p>[SECOND PARAGRAPH: what it costs the owner in money, time, or a ruined weekend. Keep it concrete. No invented prices, response times, or statistics.]</p>
+        <blockquote class="pull-quote">
+          <p>[OPTIONAL PULL QUOTE: one sharp line from Dylan or an owner, verbatim.]</p>
+        </blockquote>
+      </div>
+    </div>
+  </section>
+
+  <!-- What is included -->
+  <section class="section section--mist">
+    <div class="wrap">
+      <div class="section-head">
+        <p class="eyebrow">What is included</p>
+        <h2>What [SERVICE NAME] covers</h2>
+        <p class="lead">[ONE SENTENCE SETTING THE SCOPE. Confirm the real list with Dylan before publishing.]</p>
+      </div>
+      <ul class="checklist checklist--2col">
+        <li><strong>[INCLUDED ITEM 1]</strong> [short plain detail]</li>
+        <li><strong>[INCLUDED ITEM 2]</strong> [short plain detail]</li>
+        <li><strong>[INCLUDED ITEM 3]</strong> [short plain detail]</li>
+        <li><strong>[INCLUDED ITEM 4]</strong> [short plain detail]</li>
+        <li><strong>[INCLUDED ITEM 5]</strong> [short plain detail]</li>
+        <li><strong>[INCLUDED ITEM 6]</strong> [short plain detail]</li>
+      </ul>
+      <p class="placeholder-note">[CONFIRM WITH DYLAN: the exact included list for this service, what is quoted separately, and how owner approval works before extra work starts.]</p>
+    </div>
+  </section>
+
+  <!-- Examples, not limits -->
+  <section class="section">
+    <div class="wrap">
+      <div class="section-head section-head--split">
+        <div>
+          <p class="eyebrow">Examples, not limits</p>
+          <h2>Recent [SERVICE NAME] work</h2>
+        </div>
+        <p class="lead">These are examples, not limits. If your place needs something that is not listed here, call {{phoneDisplay}} and ask. Small requests are welcome.</p>
+      </div>
+      <div class="card-grid card-grid--3">
+        <article class="story-card">
+          <div class="story-card__media">
+            <picture><img src="/assets/projects/[EXAMPLE-1-PHOTO].webp" alt="[Describe the real photo]" width="900" height="1200" loading="lazy" data-responsive></picture>
+            <span class="badge">[LAKE OR COMMUNITY]</span>
+          </div>
+          <div class="story-card__body">
+            <p class="story-card__meta"><span>[SERVICE]</span><span>[SEASON OR YEAR]</span></p>
+            <h3 class="story-card__title">[EXAMPLE JOB 1 TITLE]</h3>
+            <p>[DETAILS FROM DYLAN]</p>
+            <p class="story-card__link"><a class="text-link" href="/our-work/">See more of our work</a></p>
+          </div>
+        </article>
+        <article class="story-card">
+          <div class="story-card__media">
+            <picture><img src="/assets/projects/[EXAMPLE-2-PHOTO].webp" alt="[Describe the real photo]" width="900" height="1200" loading="lazy" data-responsive></picture>
+            <span class="badge">[LAKE OR COMMUNITY]</span>
+          </div>
+          <div class="story-card__body">
+            <p class="story-card__meta"><span>[SERVICE]</span><span>[SEASON OR YEAR]</span></p>
+            <h3 class="story-card__title">[EXAMPLE JOB 2 TITLE]</h3>
+            <p>[DETAILS FROM DYLAN]</p>
+            <p class="story-card__link"><a class="text-link" href="/our-work/">See more of our work</a></p>
+          </div>
+        </article>
+        <article class="story-card">
+          <div class="story-card__media">
+            <picture><img src="/assets/projects/[EXAMPLE-3-PHOTO].webp" alt="[Describe the real photo]" width="900" height="1200" loading="lazy" data-responsive></picture>
+            <span class="badge">[LAKE OR COMMUNITY]</span>
+          </div>
+          <div class="story-card__body">
+            <p class="story-card__meta"><span>[SERVICE]</span><span>[SEASON OR YEAR]</span></p>
+            <h3 class="story-card__title">[EXAMPLE JOB 3 TITLE]</h3>
+            <p>[DETAILS FROM DYLAN]</p>
+            <p class="story-card__link"><a class="text-link" href="/our-work/">See more of our work</a></p>
+          </div>
+        </article>
+      </div>
+    </div>
+  </section>
+
+  <!-- How it works -->
+  <section class="section section--mist">
+    <div class="wrap">
+      <div class="section-head">
+        <p class="eyebrow">How it works</p>
+        <h2>Getting started is simple</h2>
+      </div>
+      <ol class="steps">
+        <li>
+          <h3 class="step__title">Tell us about your place</h3>
+          <p>Call {{phoneDisplay}}, text us, or send the consultation form with photos of what you need. [CONFIRM WITH DYLAN: preferred first step for this service.]</p>
+        </li>
+        <li>
+          <h3 class="step__title">We look and quote</h3>
+          <p>[STEP 2 FROM DYLAN: site visit or photo review, written quote, and what the owner approves before work starts. No invented turnaround times.]</p>
+        </li>
+        <li>
+          <h3 class="step__title">We handle it and report back</h3>
+          <p>[STEP 3 FROM DYLAN: photo updates, completion note, and how billing works for this service.]</p>
+        </li>
+      </ol>
+    </div>
+  </section>
+
+  <!-- Testimonial -->
+  <section class="section">
+    <div class="wrap">
+      <div class="section-head">
+        <p class="eyebrow">Owner words</p>
+        <h2>What owners say about [SERVICE NAME]</h2>
+      </div>
+      <figure class="testimonial testimonial--mist">
+        <blockquote><p>[TESTIMONIAL, VERBATIM, ABOUT THIS SERVICE]</p></blockquote>
+        <figcaption>
+          <span class="testimonial__name">[OWNER NAME OR INITIALS]</span>
+          [COMMUNITY AND LAKE] <span aria-hidden="true">·</span> via <a href="{{facebookUrl}}">Facebook</a>
+        </figcaption>
+      </figure>
+      <p class="placeholder-note">[TESTIMONIAL FROM OUT-OF-TOWN OWNER] if no service specific quote exists yet. Never invent or edit a testimonial.</p>
+    </div>
+  </section>
+
+  <!-- FAQ -->
+  <section class="section section--mist">
+    <div class="wrap">
+      <div class="section-head">
+        <p class="eyebrow">Questions</p>
+        <h2>[SERVICE NAME] questions</h2>
+      </div>
+      <div class="faq">
+        <details>
+          <summary>[QUESTION 1: cost or quoting]</summary>
+          <div class="faq__answer"><p>[ANSWER FROM DYLAN. Explain how quoting works. Do not publish prices Dylan has not approved.]</p></div>
+        </details>
+        <details>
+          <summary>[QUESTION 2: scheduling or lead time]</summary>
+          <div class="faq__answer"><p>[ANSWER FROM DYLAN. No invented response times.]</p></div>
+        </details>
+        <details>
+          <summary>[QUESTION 3: access, keys, or being there]</summary>
+          <div class="faq__answer"><p>[ANSWER FROM DYLAN: property access, codes, and whether the owner needs to be present.]</p></div>
+        </details>
+        <details>
+          <summary>What if I need something small done?</summary>
+          <div class="faq__answer"><p>Small requests are welcome. Call {{phoneDisplay}} or send the consultation form and tell us what your place needs.</p></div>
+        </details>
+      </div>
+      <!-- When publishing: add FAQPage JSON-LD inline here, matching the visible FAQ word for word. -->
+    </div>
+  </section>
+
+  <!-- Related services -->
+  <section class="section">
+    <div class="wrap">
+      <div class="section-head">
+        <p class="eyebrow">Keep exploring</p>
+        <h2>Related services</h2>
+      </div>
+      <div class="card-grid card-grid--3">
+        <article class="service-card">
+          <h3 class="service-card__title"><a href="/lake-house-management-concierge/">Management and concierge</a></h3>
+          <p>One team watching the whole property between your visits.</p>
+          <p class="service-card__link"><a class="text-link" href="/lake-house-management-concierge/">How management works</a></p>
+        </article>
+        <article class="service-card">
+          <h3 class="service-card__title"><a href="/property-maintenance/">Property maintenance</a></h3>
+          <p>Repairs and seasonal upkeep that keep a lake house sound.</p>
+          <p class="service-card__link"><a class="text-link" href="/property-maintenance/">See maintenance</a></p>
+        </article>
+        <article class="service-card">
+          <h3 class="service-card__title"><a href="/service-areas/">Service areas</a></h3>
+          <p>Rough River and Nolin River Lake communities we serve.</p>
+          <p class="service-card__link"><a class="text-link" href="/service-areas/">Check your community</a></p>
+        </article>
+      </div>
+    </div>
+  </section>
+
+  <!-- @include closing-cta -->
+</main>
+<!-- @include footer -->
+<!-- @include sticky-bar -->
+</body>
+</html>

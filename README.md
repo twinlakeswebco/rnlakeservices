@@ -1,0 +1,234 @@
+# Rough & Nolin Lake Services website
+
+Static site for Rough & Nolin Lake Services LLC (Dylan Mahurin), premium lake
+house management and concierge for Rough River and Nolin River Lake, Kentucky.
+Hand written HTML, CSS, and TypeScript. No framework. A small Node build script
+assembles pages, bundles CSS and JS, generates responsive images, and writes
+`dist/`.
+
+## Quick start
+
+Requires Node 20 or newer.
+
+```bash
+npm install
+npm run dev       # build, then serve dist/ locally with rebuild on change
+npm run build     # production build into dist/
+npm run preview   # serve the existing dist/ without rebuilding
+npm run check     # typecheck plus build validation (links, placeholders, meta)
+```
+
+If a script name differs, `package.json` is the source of truth. The build
+itself compiles with esbuild and runs as Node:
+
+```bash
+esbuild build/build.ts --bundle --platform=node --format=cjs --outfile=.build/build.cjs
+node .build/build.cjs
+```
+
+Open the local URL the dev or preview command prints. Check the site with
+JavaScript off at least once before shipping: content, FAQ, and calls to action
+must all work without it.
+
+## Configuration: src/config.ts
+
+Everything site wide lives in `src/config.ts` as `siteConfig`. Edit there, not
+in page markup. Markup uses placeholders such as `{{phoneDisplay}}`,
+`{{phoneHref}}`, `{{smsHref}}`, `{{email}}`, `{{facebookUrl}}`,
+`{{businessName}}`, `{{ownerName}}`, and `{{productionUrl}}`, which the build
+replaces everywhere. Never hard code the phone number, email, or Facebook URL
+in a page.
+
+| Field | What it controls |
+| --- | --- |
+| `businessName`, `ownerName` | Business and owner names in copy, schema, and footer |
+| `phoneDisplay`, `phoneHref`, `smsHref`, `email`, `facebookUrl` | Contact details and links |
+| `productionUrl` | Canonical domain, used for canonicals, Open Graph, schema, sitemap |
+| `basePath` | URL prefix the site is served under. See Deploy below |
+| `allowProductionIndexing` | `false` ships `noindex` and a blocking robots file. Flip to `true` only at real launch |
+| `formEndpoint` | URL the consultation form posts to. Empty means no live endpoint yet |
+| `formPreviewMode` | `true` means the form validates and shows a preview result but sends nothing |
+| `ga4Id` | Google Analytics 4 measurement ID. Empty means no analytics script ships |
+| `searchConsoleVerification` | Google Search Console verification token for the meta tag |
+| `nav` | Header and footer navigation links |
+| `lakes` | Lake names, counties, and community lists used by service area content |
+
+Launch checklist for config: set `basePath` for the target host, fill
+`formEndpoint` and set `formPreviewMode: false`, add `ga4Id` and
+`searchConsoleVerification`, then set `allowProductionIndexing: true` last.
+
+## Deploy
+
+### GitHub Pages (preview, under a base path)
+
+The preview lives under a project path, so `basePath` stays set:
+
+```ts
+basePath: "/rnlakeservices",
+allowProductionIndexing: false,
+```
+
+The GitHub Actions workflow builds and publishes `dist/` to GitHub Pages on every push to `main` (or on manual dispatch). Set Settings → Pages → Build and deployment → Source to GitHub Actions. Source links
+are root relative (`/property-maintenance/`) and never contain the base path.
+The build prefixes `basePath` onto links, assets, canonicals, and the sitemap.
+If you ever see `/rnlakeservices` typed in source, that is a bug.
+
+### Cloudflare Pages (production, at the root)
+
+Production serves from the domain root, so clear the base path:
+
+```ts
+basePath: "",
+productionUrl: "https://rnlakeservices.com",
+allowProductionIndexing: true, // only when the real domain is ready
+```
+
+Point Cloudflare Pages at this repo with build command `npm run build` and
+output directory `dist`. No other changes are needed: root relative source
+links work as written once `basePath` is empty. Confirm the custom domain,
+HTTPS, and the form endpoint before flipping indexing on.
+
+## Folder structure
+
+```text
+assets/
+  fonts/            Inter and Urbanist variable fonts (woff2)
+  projects/         Photos (webp). Drop new photos here
+build/
+  build.ts          The build script
+src/
+  config.ts         siteConfig: contact, basePath, form, analytics, nav, lakes
+  pages/            One folder per route, index.html inside. Home is pages/index.html
+  partials/         header, footer, sticky-bar, closing-cta, head
+  css/              tokens, base, layout, components, then pages-*.css per page
+  ts/               main.ts plus feature modules (nav, faq, testimonials,
+                    filters, lake-maps, form, sticky-bar)
+  templates/        Draft page templates. Never published (see below)
+dist/               Build output. Do not edit by hand
+CONTRACT.md         Shared build contract every contributor follows
+CONTENT-NEEDED.md   Placeholder checklist for Dylan
+DESIGN-SYSTEM.md    Tokens, type, spacing, components, accessibility
+```
+
+Routes: `/`, `/lake-house-management-concierge/`, `/property-maintenance/`,
+`/property-improvements-construction/`, `/service-areas/`, `/our-work/`,
+`/about-dylan-and-the-team/`, `/request-a-consultation/`.
+
+## How to add a page
+
+1. Copy the closest template from `src/templates/` (`lake-landing.html`,
+   `service-landing.html`, or `resources-article.html`) to
+   `src/pages/<route>/index.html`. Templates are drafts: they carry a visible
+   draft banner and bracket placeholders. Delete the banner and replace every
+   bracket before building. Templates are excluded from the sitemap and nav
+   because the build only publishes `src/pages`.
+2. Keep the page skeleton exactly:
+
+   ```html
+   <!DOCTYPE html>
+   <html lang="en">
+   <head>
+   <!-- @include head -->
+   <title>Under 60 characters</title>
+   <meta name="description" content="Under 155 characters">
+   <!-- @jsonld -->
+   </head>
+   <body>
+   <!-- @include header -->
+   <main id="main">
+     ... page content, exactly one H1 ...
+     <!-- @include closing-cta -->
+   </main>
+   <!-- @include footer -->
+   <!-- @include sticky-bar -->
+   </body>
+   </html>
+   ```
+
+   The head include expands to charset, viewport, font preloads, CSS and JS
+   links, robots, canonical, and Open Graph basics. Title and description stay
+   in the page, after the include. The jsonld include expands to LocalBusiness
+   and BreadcrumbList schema from config and the route. FAQPage schema is
+   written inline by the page author and must match the visible FAQ.
+3. Use root relative links (`/property-maintenance/`) and config placeholders
+   for contact details. Never type the base path or the phone number.
+4. Page specific styles go in `src/css/pages-<name>.css`. Shared components
+   belong in `src/css/components.css` (see DESIGN-SYSTEM.md). The build bundles
+   tokens, base, layout, components, then every `pages-*.css` file.
+5. Add the route to `nav` in `src/config.ts` only if it belongs in the nav.
+   The sitemap picks up published pages automatically.
+6. Run `npm run check`, then `npm run build`, and click through the new page
+   on a phone width and with JavaScript off.
+
+Copy rules for every page: management and concierge first, never contractor
+first. Every service page carries the examples, not limits line. Small
+requests welcome. No hedging, no em dashes, no invented facts, prices,
+response times, certifications, or years in business.
+
+## Consultation form
+
+The form on `/request-a-consultation/` is progressive enhancement: it validates
+in the browser, reports errors inline and in a live region, and works as a
+plain form post when an endpoint exists.
+
+There is no form server in this repo. `formEndpoint` in `src/config.ts` points
+at a small external endpoint (a Cloudflare Worker or similar stub) that must:
+
+1. Accept the multipart form post, including photo uploads.
+2. Create a Google Drive folder per submission, named with the owner name,
+   property, and date.
+3. Save a details file in that folder with every form field, plus the
+   uploaded photos.
+4. Notify Dylan (email or text) with a link to the folder.
+5. Return a clear success or error response the form can show the visitor.
+
+Until that endpoint exists, keep `formPreviewMode: true`. In preview mode the
+form validates and shows the visitor a preview result, but sends nothing and
+stores nothing. Do not tell visitors their request was received while preview
+mode is on. The page copy and status messages must say so plainly.
+
+## Images
+
+1. Drop photos into `assets/projects/` as WebP. Use descriptive lowercase file
+   names with hyphens, for example `rough-river-deck-rebuild.webp`.
+2. Reference them root relative with real dimensions and the responsive flag:
+
+   ```html
+   <picture><img src="/assets/projects/rough-river-sunset.webp" alt="Sunset over Rough River Lake" width="2048" height="1152" loading="lazy" data-responsive></picture>
+   ```
+
+3. The build generates resized WebP variants (480, 800, 1200, 1600 where the
+   source is big enough, never upscaled), rewrites the image with `srcset` and
+   `sizes`, and adds an AVIF source where practical.
+4. Hero images use `loading="eager" fetchpriority="high" data-hero`. The build
+   preloads the hero image. One hero per page.
+5. Always set true `width` and `height` so the page does not shift while
+   images load. Write alt text that describes the real photo. Decorative
+   images get `alt=""`.
+6. Real photos only. No stock lake houses. If a photo does not exist yet, use
+   a visible placeholder (below) instead of a substitute image.
+
+## Placeholder conventions
+
+Placeholders are meant to be seen. They render as dashed, labeled boxes via
+`.placeholder-note` so nothing fake slips into launch unnoticed. Use these exact
+forms:
+
+- `[PHOTO: what photo is needed]`
+- `[CONFIRM WITH DYLAN: what needs confirming]`
+- `[DETAILS FROM DYLAN]`
+- `[TESTIMONIAL FROM OUT-OF-TOWN OWNER]`
+
+Wrap each one in `<p class="placeholder-note">...</p>` (or a span inline).
+`CONTENT-NEEDED.md` collects every placeholder as a checklist Dylan can work
+through. Before launch, search the built site for `[PHOTO`, `[CONFIRM`,
+`[DETAILS`, and `[TESTIMONIAL`. All four must return nothing on a production
+build.
+
+## Accessibility baseline
+
+Touch targets are at least 44px. Focus is always visible. Sunrise orange is
+never text on white; it is a button background with navy text, a border, or a
+large accent. Motion respects `prefers-reduced-motion`. The testimonial slider
+has no autoplay. FAQ uses native `details` and `summary`, so it works with
+JavaScript off. See DESIGN-SYSTEM.md for the full rules.

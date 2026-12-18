@@ -1,0 +1,60 @@
+/* MAINTENANCE */
+.maintenance__hero-split { align-items: center; }
+.maintenance__hero picture,
+.maintenance__service picture { display: block; }
+.maintenance__hero img {
+  width: 100%;
+  height: auto;
+  aspect-ratio: 4 / 3;
+  object-fit: cover;
+  border-radius: var(--radius-lg, 1.25rem);
+}
+.maintenance__actions {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.75rem;
+  margin-top: 1.5rem;
+}
+.maintenance__actions .btn { min-height: 44px; }
+.maintenance__panel { align-self: start; }
+.maintenance__grid {
+  display: grid;
+  gap: 1.25rem;
+  margin-top: 2rem;
+}
+.maintenance__service { padding: 0; overflow: hidden; }
+.maintenance__service img {
+  width: 100%;
+  height: auto;
+  aspect-ratio: 4 / 3;
+  object-fit: cover;
+  display: block;
+}
+.maintenance__service-body { padding: 1.25rem; }
+.maintenance__service-body h3 { margin-top: 0; }
+.maintenance__seasons {
+  display: grid;
+  gap: 1.25rem;
+  margin-top: 2rem;
+}
+.maintenance__season {
+  border-top: 4px solid var(--sunrise, #ffa839);
+}
+.maintenance__season h3 { margin-top: 0; }
+.maintenance__testimonials {
+  display: grid;
+  gap: 1.25rem;
+  margin: 2rem 0;
+}
+.maintenance .faq details { margin-bottom: 0.75rem; }
+.maintenance .faq summary { min-height: 44px; cursor: pointer; }
+
+@media (min-width: 640px) {
+  .maintenance__grid,
+  .maintenance__seasons,
+  .maintenance__testimonials { grid-template-columns: repeat(2, 1fr); }
+}
+@media (min-width: 900px) {
+  .maintenance__grid { grid-template-columns: repeat(3, 1fr); }
+  .maintenance__seasons { grid-template-columns: repeat(4, 1fr); }
+}

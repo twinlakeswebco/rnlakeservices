@@ -1,0 +1,72 @@
+/* CONSULTATION */
+.consultation__hero{padding-bottom:0}
+.consultation__hero h1{max-width:22ch}
+.consultation__hero .lead{max-width:46rem}
+.consultation__layout{display:grid;gap:2.5rem;align-items:start}
+.consultation__preview{
+  border:2px dashed var(--sunrise,#FFA839);background:var(--mist,#EFF5F6);
+  border-radius:.75rem;padding:1rem 1.25rem;margin-bottom:1.5rem;color:var(--navy,#082744);
+}
+.consultation__preview p{margin:0}
+.consultation__summary{
+  border:2px solid #B42318;background:#FEF3F2;color:#7A271A;
+  border-radius:.75rem;padding:1rem 1.25rem;margin-bottom:1.5rem;
+}
+.consultation__summary:focus-visible{outline:3px solid var(--lake-blue,#0A538D);outline-offset:2px}
+.consultation__summary ul{margin:.5rem 0 0;padding-left:1.25rem}
+.consultation__status{border-radius:.75rem;padding:1rem 1.25rem;margin-bottom:1.5rem;background:var(--mist,#EFF5F6);color:var(--navy,#082744)}
+.consultation__status--success{border:2px solid var(--lake-blue,#0A538D)}
+.consultation__status--error{border:2px solid #B42318;background:#FEF3F2;color:#7A271A}
+.consultation__form{display:grid;gap:1.4rem}
+.consultation__required-note{margin:0;color:var(--slate,#40586B)}
+.consultation__field{border:0;margin:0;padding:0;display:grid;gap:.45rem;min-width:0}
+.consultation__field>label,.consultation__field>legend{font-weight:700;color:var(--navy,#082744);padding:0}
+.consultation__hint{margin:0;font-size:.92rem;color:var(--slate,#40586B)}
+.consultation__field input[type="text"],
+.consultation__field input[type="tel"],
+.consultation__field input[type="email"],
+.consultation__field select,
+.consultation__field textarea{
+  width:100%;min-height:48px;padding:.7rem .85rem;font:inherit;color:var(--navy,#082744);
+  background:var(--white,#fff);border:1.5px solid var(--ridge-blue,#3A689B);border-radius:.6rem;
+  box-sizing:border-box;
+}
+.consultation__field textarea{min-height:9rem;resize:vertical}
+.consultation__field input[type="file"]{
+  width:100%;min-height:48px;padding:.65rem .85rem;font:inherit;color:var(--navy,#082744);
+  background:var(--mist,#EFF5F6);border:1.5px dashed var(--ridge-blue,#3A689B);border-radius:.6rem;box-sizing:border-box;
+}
+.consultation__field :focus-visible{outline:3px solid var(--lake-blue,#0A538D);outline-offset:2px}
+.consultation__field [aria-invalid="true"]{border-color:#B42318}
+.consultation__error{margin:0;color:#B42318;font-weight:600}
+.consultation__choices{display:flex;flex-wrap:wrap;gap:.6rem}
+.consultation__choices--stack{flex-direction:column;align-items:flex-start}
+.consultation__choice{
+  display:inline-flex;align-items:center;gap:.55rem;min-height:44px;padding:.55rem .9rem;
+  border:1.5px solid var(--ridge-blue,#3A689B);border-radius:999px;background:var(--white,#fff);
+  color:var(--navy,#082744);cursor:pointer;
+}
+.consultation__choice input{width:1.15rem;height:1.15rem;accent-color:var(--lake-blue,#0A538D);flex:none}
+.consultation__choice:focus-within{outline:3px solid var(--lake-blue,#0A538D);outline-offset:2px}
+.consultation__row{display:grid;gap:1.4rem}
+.consultation__submit{min-height:52px;justify-self:start}
+.consultation__submit[disabled]{opacity:.65;cursor:wait}
+.consultation__fallback{margin:0}
+.consultation__aside{display:grid;gap:1rem}
+.consultation__contact-actions{display:flex;flex-wrap:wrap;gap:.75rem;margin:1rem 0}
+.consultation__steps{display:grid;gap:.85rem;padding-left:1.3rem;margin:0 0 1rem}
+.consultation__figure{margin:0}
+.consultation__figure img{width:100%;height:auto;display:block;border-radius:1rem;object-fit:cover}
+.consultation__figure figcaption{margin-top:.6rem;font-size:.92rem;color:var(--slate,#40586B)}
+.consultation__faq-wrap{max-width:52rem}
+.consultation__faq-note{margin-top:1.25rem}
+@media (min-width:640px){
+  .consultation__row{grid-template-columns:1fr 1fr}
+}
+@media (min-width:900px){
+  .consultation__layout{grid-template-columns:minmax(0,1.5fr) minmax(300px,1fr)}
+  .consultation__aside{position:sticky;top:1.5rem}
+}
+@media (prefers-reduced-motion:reduce){
+  .consultation *{transition:none!important;animation:none!important}
+}
