@@ -17,40 +17,43 @@ h1,
 h2 { font-size: clamp(1.6rem, 3.4vw, 2.3rem); }
 h3 { font-size: clamp(1.15rem, 2.2vw, 1.4rem); }
 
-/* Buttons: Inter Bold per the guide. Primary is lake blue on light
-   surfaces and off-white on dark surfaces. */
+/* Buttons: a single flat, token-driven hierarchy. */
 .btn {
   font-family: var(--font-body);
   font-weight: 700;
+  border-radius: var(--radius-md);
+  box-shadow: none;
+}
+.btn:hover, .btn:active {
+  box-shadow: none;
+  transform: none;
 }
 .btn--primary {
-  --btn-bg: #123b60;
-  --btn-fg: #ffffff;
-  --btn-border: #123b60;
-  background: #123b60;
-  color: #ffffff;
-  box-shadow: 0 10px 24px rgb(18 59 96 / 0.22);
+  --btn-bg: var(--lake-blue);
+  --btn-fg: var(--white);
+  --btn-border: var(--lake-blue);
+  background: var(--btn-bg);
+  color: var(--btn-fg);
 }
 .btn--primary:hover {
-  --btn-bg: #0b2640;
-  --btn-border: #0b2640;
-  background: #0b2640;
-  color: #ffffff;
-  box-shadow: 0 14px 30px rgb(18 59 96 / 0.3);
+  --btn-bg: var(--navy-deep);
+  --btn-border: var(--navy-deep);
+  background: var(--btn-bg);
+  color: var(--white);
 }
-:is(.hero, .flagship-hero, .section--navy, .cta-banner, .site-footer, .sticky-bar) .btn--primary {
-  --btn-bg: #f3f2ee;
-  --btn-fg: #123b60;
-  --btn-border: #f3f2ee;
-  background: #f3f2ee;
-  color: #123b60;
-  box-shadow: 0 10px 24px rgb(0 0 0 / 0.22);
+:is(.hero, .flagship-hero, .section--navy, .cta-banner, .site-footer) .btn--primary {
+  --btn-bg: var(--mist);
+  --btn-fg: var(--lake-blue);
+  --btn-border: var(--mist);
+  background: var(--btn-bg);
+  color: var(--btn-fg);
+  box-shadow: none;
 }
-:is(.hero, .flagship-hero, .section--navy, .cta-banner, .site-footer, .sticky-bar) .btn--primary:hover {
-  --btn-bg: #ffffff;
-  --btn-border: #ffffff;
-  background: #ffffff;
-  color: #0b2640;
+:is(.hero, .flagship-hero, .section--navy, .cta-banner, .site-footer) .btn--primary:hover {
+  --btn-bg: var(--white);
+  --btn-border: var(--white);
+  background: var(--btn-bg);
+  color: var(--navy-deep);
 }
 /* Light-on-dark accents need off-white, not slate blue, for contrast. */
 .eyebrow--light,
@@ -118,4 +121,218 @@ h3 { font-size: clamp(1.15rem, 2.2vw, 1.4rem); }
 .flagship .flagship-hero h1 {
   line-height: 1.08;
   margin-bottom: 1.25rem;
+}
+
+
+/* Distilled brand treatment: the photography and content carry the hierarchy.
+   One action style, no decorative halos, and simple dividers for text groups. */
+/* Code by Twin Lakes Web Co. */
+.site-header__brand-sub { color: var(--navy); }
+.site-nav__link,
+.nav-dropdown__summary,
+.nav-dropdown__link,
+.mobile-menu__link,
+.site-nav-toggle__label {
+  font-family: var(--font-heading);
+  font-weight: 700;
+}
+.site-header__brand-name { font-weight: 700; }
+
+main :is(h1,h2) + :is(.lead,p) { margin-top: .85rem; }
+main .lead { max-width: 68ch; }
+.home .hero__title { max-width: 20ch; }
+.home .hero__call {
+  border: 0;
+  background: none;
+  padding: .6rem .15rem;
+  min-height: 48px;
+  color: var(--white);
+}
+.home .hero__trust {
+  font-size: .95rem;
+  font-weight: 500;
+  letter-spacing: 0;
+}
+.home .hero__trust::before { content: none; }
+:is(.hero, .flagship-hero, .cta-banner, .section--navy) .text-link {
+  color: var(--white);
+  text-decoration-color: currentColor;
+}
+:is(.hero, .flagship-hero, .cta-banner, .section--navy) .text-link:hover {
+  color: var(--mist);
+}
+:is(.hero, .flagship-hero) :focus-visible { outline-color: var(--mist); }
+
+/* Distinguish a contact prompt from a full-page conversion banner. */
+.cta-banner {
+  background: var(--navy);
+  border-radius: 0;
+  padding: clamp(2.25rem, 5vw, 4rem);
+}
+.cta-banner::after { content: none; }
+.closing-cta { padding-inline: 0; }
+.closing-cta .cta-banner__inner {
+  display: flex;
+  flex-direction: column;
+  align-items: flex-start;
+  text-align: left;
+  gap: 1.5rem;
+}
+.closing-cta .cta-banner__title { max-width: 24ch; margin: 0; }
+.closing-cta .cta-banner__text { margin: .75rem 0 0; }
+.closing-cta .cta-banner__actions {
+  display: flex;
+  flex-direction: column;
+  align-items: flex-start;
+  gap: .25rem;
+}
+.closing-cta__contact {
+  display: flex;
+  flex-wrap: wrap;
+  gap: .35rem 1rem;
+  align-items: center;
+}
+.inline-cta {
+  background: transparent;
+  color: var(--slate);
+  border-block: 1px solid var(--line);
+  padding-block: clamp(1.5rem, 4vw, 2.5rem);
+}
+.inline-cta h2,
+.inline-cta h3 { color: var(--navy); }
+.inline-cta p { margin-top: .75rem; }
+.inline-cta .btn { margin-top: .25rem; }
+
+/* Keep image-led cards; where content is only text, use alignment and rules. */
+.flagship .flagship-card,
+.home .step-card,
+.maintenance__season,
+.improvements__step,
+.areas__steps > .card,
+.about__values .about__value,
+.consultation__aside > .card {
+  background: transparent;
+  border: 0;
+  border-top: 1px solid var(--line);
+  border-radius: 0;
+  box-shadow: none;
+  padding: 1.15rem 0 .6rem;
+  gap: .5rem;
+}
+.flagship .flagship-card h3,
+.flagship .flagship-card p { color: var(--navy); }
+.flagship .flagship-card p { color: var(--slate); }
+.about__values .about__value { border-top-color: rgb(255 255 255 / .32); }
+.section--navy .about__values .about__value h3,
+.section--navy .about__values .about__value p { color: var(--white); }
+.home .section--navy .service-card {
+  color: var(--white);
+  background: transparent;
+  border: 0;
+  border-top: 1px solid rgb(255 255 255 / .35);
+  outline: none;
+  border-radius: 0;
+  padding: 1.25rem 0;
+  box-shadow: none;
+}
+.home .section--navy .service-card h3,
+.home .section--navy .service-card p,
+.home .section--navy .service-card a {
+  color: var(--white);
+}
+.home .section--navy .service-card a { text-decoration: underline; }
+.home .step-card__number {
+  width: auto;
+  height: auto;
+  display: block;
+  text-align: left;
+  background: transparent;
+  color: var(--navy);
+  margin: 0;
+  font-size: 1rem;
+}
+.home .project-card,
+.maintenance__service,
+.improvements__service,
+.work__story,
+.testimonial,
+.home .testimonial {
+  border-radius: var(--radius-lg);
+  box-shadow: none;
+}
+.story-meta {
+  color: var(--navy);
+  font-size: var(--text-sm);
+  font-weight: 600;
+  margin: .4rem 0 .8rem;
+}
+.work__tags { gap: .25rem .65rem; }
+.work__tags span {
+  padding: 0;
+  border-radius: 0;
+  background: transparent;
+  color: var(--navy);
+  font-size: var(--text-sm);
+  letter-spacing: 0;
+  text-transform: none;
+}
+.work__tags span + span::before {
+  content: "·";
+  margin-right: .65rem;
+}
+.work__story .story-quote {
+  background: var(--mist);
+  padding: 1rem 1.25rem;
+  border: 0;
+  box-shadow: none;
+  margin: 1rem 0;
+}
+.editorial-story { border-top-width: 1px; }
+.work__mid-cta { grid-column: 1 / -1; }
+
+.consultation__main { padding-top: var(--space-6); }
+.consultation__preview {
+  border: 1px solid var(--line);
+  border-radius: var(--radius-md);
+}
+.consultation__choice:not(:has(input:checked)) {
+  border-color: var(--line);
+}
+.consultation__choice:has(input:checked) {
+  border-color: var(--lake-blue);
+  background: var(--mist);
+}
+.consultation__contact-actions { margin-block: .35rem; }
+.consultation__field :is(input,select,textarea) { border-radius: var(--radius-md); }
+.consultation__field :focus-visible { outline-color: var(--lake-blue); }
+.policy h2 { font-size: clamp(1.35rem, 2.7vw, 1.8rem); line-height: 1.2; }
+.areas__map { box-shadow: none; }
+.faq summary::after {
+  border: 0;
+  border-radius: 0;
+  background: none;
+}
+.faq summary:hover::after,
+.faq details[open] > summary::after {
+  background: none;
+  color: var(--navy);
+}
+.section--navy .faq details[open] > summary::after { color: var(--mist); }
+@media (min-width: 900px) {
+  .closing-cta .cta-banner__inner {
+    display: grid;
+    grid-template-columns: minmax(0, 1fr) auto;
+    align-items: center;
+    gap: 2rem;
+  }
+  .closing-cta .cta-banner__actions { justify-self: end; }
+}
+@media (max-width: 639px) {
+  .home .hero__title { max-width: none; }
+  .home .hero { min-height: min(78svh, 650px); }
+  .home .hero__inner { padding-top: 4rem; padding-bottom: 2.5rem; }
+  .home .hero__actions { gap: .5rem; align-items: flex-start; }
+  .closing-cta .cta-banner__actions,
+  .closing-cta .btn { width: 100%; }
+  .consultation__submit { width: 100%; }
 }

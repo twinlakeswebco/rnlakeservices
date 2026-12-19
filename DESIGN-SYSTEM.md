@@ -53,9 +53,7 @@ Headlines stay short and plain. No em dashes in copy.
 Mobile first. Breakpoints at 640px, 900px, and 1200px. Content sits in a
 `.wrap` container with wide side padding on desktop. Sections alternate white,
 mist, and navy, with vertical padding around clamp 4rem to 7rem. Component
-gaps run 1.25rem to 2rem in grids and clamp 2rem to 4.5rem in splits. Cards
-use a 20px to 24px radius and a soft navy shadow. Nothing is cramped: if a
-section feels dense, cut copy before shrinking space.
+gaps run 1.25rem to 2rem in grids and clamp 2rem to 4.5rem in splits. Text-only groups use aligned content and fine dividers rather than bordered cards. Photo-led project and service cards retain simple containers without shadows. Nothing is cramped: if a section feels dense, cut copy before shrinking space.
 
 ## Components
 
@@ -64,12 +62,10 @@ All in `src/css/components.css`. Page specific styles go in
 
 - Buttons: `.btn` with `.btn--primary` (lake blue with white text; off-white with lake-blue text on dark surfaces),
   `.btn--navy`, `.btn--ghost` (lightens automatically on navy), `.btn--small`,
-  `.btn--large`, `.btn-row`. Pill shape, 52px tall by default.
-- `.eyebrow` with sunrise rule, `.lead`, `.section-head` (plus `--center` and
-  `--split` variants) open every section.
+  `.btn--large`, `.btn-row`. Modest corner radius, 52px tall by default; no drop shadows or decorative lift. Use a text link for the secondary call or text action.
+- Start with a descriptive heading and concise lead. Do not use redundant section eyebrows. Preserve dates and categories as understated story metadata.
 - `.card` and `.card-grid` for general content. `.service-card` is the
-  numbered editorial card with a sunrise top border. Avoid SaaS icon grids:
-  services read as numbered entries with real copy, not icon tiles.
+  editorial service group. Avoid badge-heavy grids: services read as plain entries with clear links and real copy, not icon tiles.
 - `.split` pairs image and text, `.split--reverse` alternates sides,
   `--wide-media` and `--wide-text` adjust the ratio. `.photo-frame` handles
   image plus caption with aspect ratio helpers.
@@ -79,8 +75,7 @@ All in `src/css/components.css`. Page specific styles go in
 - `.testimonial` cards and the `[data-testimonial-slider]` slider: track,
   slides, dot buttons, and prev and next buttons. No autoplay. Without
   JavaScript, slides stack and stay readable.
-- `.cta-banner` navy gradient panel with sunrise ring detail, used by the
-  closing call to action.
+- `.closing-cta` flat lake-blue panel with one primary consultation button and working secondary call and text links. `.inline-cta` is a quiet in-page prompt where another full banner is unnecessary.
 - `.placeholder-note` dashed sunrise box that labels itself Placeholder.
   Placeholders stay visible until real content replaces them. The
   `--photo` variant fills an image slot. `.draft-banner` marks templates.
@@ -102,10 +97,8 @@ All in `src/css/components.css`. Page specific styles go in
 
 ## Usage rules
 
-- One H1 per page. Eyebrow, headline, lead, then content. Every section earns
-  its place or gets cut.
-- Primary button appears once per view where possible. Ghost button carries
-  the secondary action, usually call or text.
+- One H1 per page. Headline, lead, then content. Every section earns its place or gets cut.
+- Primary button appears once per view where possible. Secondary call or text actions use visible text links, with a ghost button reserved for appropriate alternative actions.
 - Real photography only, with true width and height and descriptive alt text.
   Missing photo means a `.placeholder-note`, never stock.
 - Testimonials are verbatim, credited via Facebook, and linked to the page.
@@ -132,3 +125,8 @@ All in `src/css/components.css`. Page specific styles go in
   slider movement, filtering, map sync, and form handling on top.
 - Inputs use 16px text so iOS does not zoom on focus. Labels are always
   visible, never placeholder only.
+
+
+## Distill pass (December 19, 2026)
+
+The existing routes, original logo and photo assets, signed project scope, review quotes, FAQs, form fields, preview-only submission safeguards, and mobile contact bar remain intact. Redundant section kickers and CTA decoration were removed; repeated in-page banners were made quieter, and the consultation page no longer ends with a link to itself. No dock page or product listings were added. Privacy policy wording remains unchanged.

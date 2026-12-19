@@ -41,9 +41,8 @@
 
   <section class="section consultation__hero">
     <div class="wrap">
-      <p class="eyebrow">Request a consultation</p>
-      <h1>No job is too small. One errand or year-round care, start here.</h1>
-      <p class="lead">Tell us a little about your lake house and what you need help with. Whether it’s one quick task or ongoing property management, we’re happy to talk through it with you.</p>
+      <h1>Request a consultation</h1>
+      <p class="lead">Tell us about your lake house and what you need help with. Dylan will follow up by your preferred contact method. One task or ongoing property care, we’re happy to help.</p>
     </div>
   </section>
 
@@ -177,7 +176,7 @@
 
           <p class="consultation__hint">We use the information and optional photos you provide to respond to your request. Please do not include access codes, financial information or other sensitive details. <a href="/privacy-policy/">Read our privacy policy.</a></p>
           <button class="btn btn--primary consultation__submit" type="submit" data-form-submit>Send consultation request</button>
-          <p class="consultation__fallback">Rather talk it through? Call or text <a href="{{phoneHref}}">{{phoneDisplay}}</a>, or email <a href="mailto:{{email}}">{{email}}</a>.</p>
+          <p class="consultation__fallback">Prefer to talk it through? <a href="{{phoneHref}}">Call</a> or <a href="{{smsHref}}">text Dylan</a>, or <a href="mailto:{{email}}">email us</a>.</p>
           <noscript>
             <p class="consultation__fallback">This form needs JavaScript to send. Call or text {{phoneDisplay}} or email {{email}} and Dylan will take it from there.</p>
           </noscript>
@@ -189,8 +188,8 @@
           <h2>Call or text Dylan</h2>
           <p>One person to call for everything, from a storm check to weekend prep.</p>
           <div class="consultation__contact-actions">
-            <a class="btn btn--primary" href="{{phoneHref}}">Call {{phoneDisplay}}</a>
-            <a class="btn btn--ghost" href="{{smsHref}}">Text {{phoneDisplay}}</a>
+            <a class="text-link" href="{{phoneHref}}">Call {{phoneDisplay}}</a>
+            <a class="text-link" href="{{smsHref}}">Text {{phoneDisplay}}</a>
           </div>
           <p>Email: <a href="mailto:{{email}}">{{email}}</a></p>
           <p>Follow along on <a href="{{facebookUrl}}">Facebook</a>.</p>
@@ -217,7 +216,6 @@
 
   <section class="section section--mist">
     <div class="wrap consultation__faq-wrap">
-      <p class="eyebrow">Questions</p>
       <h2>Before you send</h2>
       <div class="faq">
         <details>
@@ -241,9 +239,9 @@
     </div>
   </section>
 
-  <!-- @include closing-cta -->
 </main>
 <!-- @include footer -->
 <!-- @include sticky-bar -->
 </body>
 </html>
+
