@@ -1,0 +1,121 @@
+/* Brand guide layer (Rough & Nolin brand guide, approved sitewide).
+   Loaded last so it wins over earlier page and editorial styles.
+   Headlines and navigation: Manrope Bold. Buttons: Inter Bold.
+   Primary buttons are lake blue on light surfaces and off-white on dark
+   surfaces (hero photos, navy sections, CTA banner, footer). */
+h1,
+h2,
+h3,
+h4 {
+  font-weight: 700;
+  letter-spacing: -0.02em;
+}
+h1,
+.home .hero__title {
+  font-size: clamp(2.1rem, 5.4vw, 3.6rem);
+}
+h2 { font-size: clamp(1.6rem, 3.4vw, 2.3rem); }
+h3 { font-size: clamp(1.15rem, 2.2vw, 1.4rem); }
+
+/* Buttons: Inter Bold per the guide. Primary is lake blue on light
+   surfaces and off-white on dark surfaces. */
+.btn {
+  font-family: var(--font-body);
+  font-weight: 700;
+}
+.btn--primary {
+  --btn-bg: #123b60;
+  --btn-fg: #ffffff;
+  --btn-border: #123b60;
+  background: #123b60;
+  color: #ffffff;
+  box-shadow: 0 10px 24px rgb(18 59 96 / 0.22);
+}
+.btn--primary:hover {
+  --btn-bg: #0b2640;
+  --btn-border: #0b2640;
+  background: #0b2640;
+  color: #ffffff;
+  box-shadow: 0 14px 30px rgb(18 59 96 / 0.3);
+}
+:is(.hero, .flagship-hero, .section--navy, .cta-banner, .site-footer, .sticky-bar) .btn--primary {
+  --btn-bg: #f3f2ee;
+  --btn-fg: #123b60;
+  --btn-border: #f3f2ee;
+  background: #f3f2ee;
+  color: #123b60;
+  box-shadow: 0 10px 24px rgb(0 0 0 / 0.22);
+}
+:is(.hero, .flagship-hero, .section--navy, .cta-banner, .site-footer, .sticky-bar) .btn--primary:hover {
+  --btn-bg: #ffffff;
+  --btn-border: #ffffff;
+  background: #ffffff;
+  color: #0b2640;
+}
+/* Light-on-dark accents need off-white, not slate blue, for contrast. */
+.eyebrow--light,
+.home .hero__eyebrow,
+:is(.section--navy, .cta-banner) .eyebrow,
+:is(.section--navy, .cta-banner, .site-footer) .testimonial__stars {
+  color: #f3f2ee;
+}
+:is(.section--navy, .cta-banner, .site-footer) :focus-visible {
+  outline-color: #f3f2ee;
+}
+
+.home .hero__media::after {
+  background:
+    linear-gradient(90deg, rgb(11 38 64 / 0.78), rgb(11 38 64 / 0.26) 78%),
+    linear-gradient(0deg, rgb(11 38 64 / 0.85), transparent 75%);
+}
+.home .hero__title {
+  font-weight: 700;
+  letter-spacing: -0.02em;
+  line-height: 1.06;
+}
+
+/* Navigation: Manrope Bold per the guide. */
+.site-nav,
+.site-nav a,
+.site-nav button {
+  font-family: var(--font-heading);
+  font-weight: 700;
+}
+
+/* Dark-surface text: off-white instead of the slate-blue accent. */
+.flagship .flagship-hero .eyebrow,
+.flagship .flagship-hero .lead,
+.flagship .flagship-card--accent h3 {
+  color: #f3f2ee;
+}
+.flagship .flagship-card--accent p {
+  color: rgb(255 255 255 / 0.9);
+}
+.site-footer__contact a:hover,
+.site-footer__heading a:hover,
+.site-footer__bottom a:hover {
+  color: #ffffff;
+  text-decoration: underline;
+  text-underline-offset: 0.2em;
+}
+
+/* Mobile sticky bar: the main request action is lake blue. */
+.sticky-bar__action--primary {
+  background: #123b60;
+  color: #ffffff;
+}
+
+/* Inline links on dark sections: off-white, underlined. */
+:is(.section--navy, .cta-banner) a:not(.btn, .card:not(.card--navy) a) {
+  color: #f3f2ee;
+  text-decoration: underline;
+}
+:is(.section--navy, .cta-banner) a:not(.btn, .card:not(.card--navy) a):hover {
+  color: #ffffff;
+}
+
+/* Manrope sits taller than the old serif; give hero titles room. */
+.flagship .flagship-hero h1 {
+  line-height: 1.08;
+  margin-bottom: 1.25rem;
+}

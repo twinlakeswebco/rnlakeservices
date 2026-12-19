@@ -597,9 +597,9 @@ function buildHead(
     `<meta property="og:url" content="${canonicalUrl}">`,
     `<meta property="og:image" content="${siteConfig.productionUrl}/assets/projects/rough-river-sunset.webp">`,
     `<meta name="twitter:card" content="summary_large_image">`,
-    `<meta name="theme-color" content="#082744">`,
+    `<meta name="theme-color" content="#123b60">`,
     `<link rel="icon" type="image/webp" href="/assets/projects/logo.webp">`,
-    `<link rel="preload" href="/assets/fonts/cormorant-garamond-var.woff2" as="font" type="font/woff2" crossorigin>`,
+    `<link rel="preload" href="/assets/fonts/manrope-var.woff2" as="font" type="font/woff2" crossorigin>`,
     `<link rel="preload" href="/assets/fonts/inter-var.woff2" as="font" type="font/woff2" crossorigin>`,
   );
   if (hero) {

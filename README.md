@@ -92,7 +92,7 @@ HTTPS, and the form endpoint before flipping indexing on.
 
 ```text
 assets/
-  fonts/            Inter and Urbanist variable fonts (woff2)
+  fonts/            Inter and Manrope variable fonts (woff2)
   projects/         Photos (webp). Drop new photos here
 build/
   build.ts          The build script
@@ -227,8 +227,7 @@ build.
 
 ## Accessibility baseline
 
-Touch targets are at least 44px. Focus is always visible. Sunrise orange is
-never text on white; it is a button background with navy text, a border, or a
-large accent. Motion respects `prefers-reduced-motion`. The testimonial slider
+Touch targets are at least 44px. Focus is always visible. Slate blue is never text
+on dark blue; dark surfaces use off-white for accents and links. Motion respects `prefers-reduced-motion`. The testimonial slider
 has no autoplay. FAQ uses native `details` and `summary`, so it works with
 JavaScript off. See DESIGN-SYSTEM.md for the full rules.

@@ -1,53 +1,52 @@
 # Design system
 
-Premium lake hospitality, editorial rather than corporate. Big headlines,
-generous whitespace, real photography, and one warm accent used with restraint.
-Management and concierge first in every layout: the site sells peace of mind
-for owners who are not there, not a list of trades.
+Clean, professional lake house management, per the Rough & Nolin brand
+guide. Big plain headlines, generous whitespace, real photography, and a
+restrained blue, black and off-white palette. Management and concierge first
+in every layout: the site sells peace of mind for owners who are not there,
+not a list of trades.
 
 ## Tokens
 
-Defined in `src/css/tokens.css`. Components reference tokens with literal
-fallbacks, so `components.css` stays correct if a token name shifts.
+Defined in `src/css/tokens.css`. Token names predate the brand guide and were
+kept so existing components keep working; the values follow the guide.
+Surface-specific overrides (buttons, dark-section text) live in
+`src/css/pages-zz-brand.css`, which loads last.
 
 | Token | Value | Use |
 | --- | --- | --- |
-| `--navy` | `#082744` | Headings, dark sections, primary dark buttons |
-| `--navy-deep` | `#061B33` | Deepest background, text on sunrise buttons |
-| `--lake-blue` | `#0A538D` | Links, eyebrows, interactive accents |
-| `--ridge-blue` | `#3A689B` | Secondary accents, meta labels, gradients |
-| `--mist` | `#EFF5F6` | Alternate section background, quiet cards |
-| `--white` | `#FFFFFF` | Page background, cards, text on navy |
-| `--sunrise` | `#FFA839` | Accent only: button background, borders, rules, markers |
-| `--slate` | `#40586B` | Body text on white and mist |
+| `--navy` | `#123B60` | Lake blue (guide primary): headings, dark sections, primary buttons |
+| `--lake-blue` | `#123B60` | Links, eyebrows, interactive accents |
+| `--navy-deep` | `#0B2640` | Deeper lake blue: photo overlays, footer (not in the guide) |
+| `--ridge-blue` | `#637E92` | Slate blue (guide): secondary accents, meta labels |
+| `--sunrise` | `#637E92` | Accent token name kept; slate blue for borders, rules, markers on light surfaces |
+| `--mist` | `#F3F2EE` | Off-white (guide): alternate section background, light-on-dark accents |
+| `--slate` | `#141414` | Black (guide): body text on white and off-white |
+| `--white` | `#FFFFFF` | Page background, cards, text on blue |
 
-Sunrise on white fails 4.5:1 for text. Sunrise is never body text, link text,
-or small label text on a light background. It works as a button background
-with navy-deep text, a top border, an eyebrow rule, a focus ring on navy, and
-a map marker. Body text is slate on white or mist. White text sits on navy or
-lake blue. Light blue `#CFE3F2` and `#D7E6F0` are the muted text colors on
-navy sections.
+Gold is retired. Slate blue fails contrast on dark blue, so on dark surfaces
+(hero photos, navy sections, CTA banner, footer) eyebrows, stars, focus rings
+and inline links use off-white. Primary buttons are lake blue with white text
+on light surfaces and off-white with lake-blue text on dark surfaces.
 
 ## Type
 
-Urbanist for headings, Inter for body. Both are self hosted variable fonts
-(`assets/fonts/urbanist-var.woff2`, `inter-var.woff2`) with `font-display:
-swap` and metric matched fallbacks, so text does not jump when fonts load.
-
-Scale, set in `base.css` with fluid `clamp()` sizing. Indicative sizes:
+Manrope Bold for headlines and navigation, Inter for body, Inter Bold for
+buttons. Both are self-hosted variable fonts (`assets/fonts/manrope-var.woff2`,
+`inter-var.woff2`, OFL licensed) with `font-display: swap`.
 
 | Role | Size | Weight | Notes |
 | --- | --- | --- | --- |
-| H1 | clamp 2.75rem to 4.5rem | 750 | Urbanist, tight leading, one per page |
-| H2 | clamp 2rem to 3rem | 700 | Section headlines |
-| H3 | 1.375rem to 1.625rem | 700 | Card and sub section titles |
-| Lead | 1.1875rem | 400 | Intro paragraph, slate, max 42rem wide |
+| H1 | clamp 2.1rem to 3.6rem | 700 | Manrope, -0.02em tracking, one per page |
+| H2 | clamp 1.6rem to 2.3rem | 700 | Section headlines |
+| H3 | clamp 1.15rem to 1.4rem | 700 | Card and sub section titles |
+| Lead | 1.1875rem | 400 | Intro paragraph |
 | Body | 1rem to 1.0625rem | 400 | Inter, 1.65 to 1.75 leading |
-| Eyebrow | 0.8125rem | 800 | Urbanist, uppercase, 0.16em tracking, sunrise rule |
-| Small | 0.9375rem | 400 to 600 | Captions, hints, meta |
+| Eyebrow | 0.73rem | 600 | Inter, uppercase, 0.14em tracking |
+| Buttons | 0.92rem | 700 | Inter Bold |
+| Navigation | 1rem | 700 | Manrope Bold |
 
-Headlines stay short and plain. No em dashes in copy. Buttons and labels use
-Urbanist bold so actions read as part of the brand, not form chrome.
+Headlines stay short and plain. No em dashes in copy.
 
 ## Spacing and layout
 
@@ -63,7 +62,7 @@ section feels dense, cut copy before shrinking space.
 All in `src/css/components.css`. Page specific styles go in
 `src/css/pages-<name>.css`, never in components.
 
-- Buttons: `.btn` with `.btn--primary` (sunrise background, navy-deep text),
+- Buttons: `.btn` with `.btn--primary` (lake blue with white text; off-white with lake-blue text on dark surfaces),
   `.btn--navy`, `.btn--ghost` (lightens automatically on navy), `.btn--small`,
   `.btn--large`, `.btn-row`. Pill shape, 52px tall by default.
 - `.eyebrow` with sunrise rule, `.lead`, `.section-head` (plus `--center` and
@@ -120,10 +119,10 @@ All in `src/css/components.css`. Page specific styles go in
 - Touch targets at least 44px, including slider dots, map markers, filter
   pills, and FAQ summaries. Primary controls run 48px to 58px.
 - Visible focus everywhere: 3px lake blue outline on light backgrounds,
-  sunrise on navy. Form fields add a soft ring on focus and never rely on
+  off-white on dark surfaces. Form fields add a soft ring on focus and never rely on
   outline removal alone.
-- Contrast: slate on white and mist, white on navy and lake blue, navy-deep
-  on sunrise. Sunrise never carries text on white.
+- Contrast: black on white and off-white, white or off-white on lake blue.
+  Slate blue is never text on dark blue.
 - Errors are never color alone: each error has an icon, bold text, and
   `aria-invalid` on the field, with a summary and live region for the form.
 - `prefers-reduced-motion` removes transitions, hover lifts, and slider
