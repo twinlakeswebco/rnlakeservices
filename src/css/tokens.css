@@ -98,3 +98,123 @@
   --duration-fast: 160ms;
   --duration-med: 280ms;
 }
+
+
+/* ------------------------------------------------------------------
+   Brand-guide test: homepage only, opt-in via ?brand=guide.
+   Applies the proposed guide palette (lake blue #123B60, black #141414,
+   slate blue #637E92, off-white #F3F2EE) and Manrope Bold headings so
+   Dylan can compare against the current design. Not approved; remove
+   or promote to :root once he decides.
+   ------------------------------------------------------------------ */
+@font-face {
+  font-family: "Manrope";
+  src: url("/assets/fonts/manrope-var.woff2") format("woff2");
+  font-weight: 200 800;
+  font-style: normal;
+  font-display: swap;
+}
+
+:root[data-brand="guide"] {
+  --navy: #123b60;
+  --navy-deep: #0b2640;      /* deeper lake blue for overlays and footer */
+  --lake-blue: #123b60;
+  --ridge-blue: #637e92;
+  --mist: #f3f2ee;
+  --mist-deep: #e6e5df;
+  --slate: #141414;
+  --slate-on-navy: #c9d3da;
+  --sunrise: #637e92;        /* gold retired; slate blue for small accents */
+  --font-heading: "Manrope", "Segoe UI", system-ui, sans-serif;
+}
+
+:root[data-brand="guide"] h1,
+:root[data-brand="guide"] h2,
+:root[data-brand="guide"] h3,
+:root[data-brand="guide"] h4 {
+  font-weight: 700;
+  letter-spacing: -0.02em;
+}
+:root[data-brand="guide"] h1,
+:root[data-brand="guide"] .home .hero__title {
+  font-size: clamp(2.1rem, 5.4vw, 3.6rem);
+}
+:root[data-brand="guide"] h2 { font-size: clamp(1.6rem, 3.4vw, 2.3rem); }
+:root[data-brand="guide"] h3 { font-size: clamp(1.15rem, 2.2vw, 1.4rem); }
+
+/* Buttons: Inter Bold per the guide. Primary is lake blue on light
+   surfaces and off-white on dark surfaces. */
+:root[data-brand="guide"] .btn {
+  font-family: var(--font-body);
+  font-weight: 700;
+}
+:root[data-brand="guide"] .btn--primary {
+  --btn-bg: #123b60;
+  --btn-fg: #ffffff;
+  --btn-border: #123b60;
+  background: #123b60;
+  color: #ffffff;
+  box-shadow: 0 10px 24px rgb(18 59 96 / 0.22);
+}
+:root[data-brand="guide"] .btn--primary:hover {
+  --btn-bg: #0b2640;
+  --btn-border: #0b2640;
+  background: #0b2640;
+  color: #ffffff;
+  box-shadow: 0 14px 30px rgb(18 59 96 / 0.3);
+}
+:root[data-brand="guide"] :is(.hero, .section--navy, .cta-banner, .site-footer, .sticky-bar) .btn--primary {
+  --btn-bg: #f3f2ee;
+  --btn-fg: #123b60;
+  --btn-border: #f3f2ee;
+  background: #f3f2ee;
+  color: #123b60;
+  box-shadow: 0 10px 24px rgb(0 0 0 / 0.22);
+}
+:root[data-brand="guide"] :is(.hero, .section--navy, .cta-banner, .site-footer, .sticky-bar) .btn--primary:hover {
+  --btn-bg: #ffffff;
+  --btn-border: #ffffff;
+  background: #ffffff;
+  color: #0b2640;
+}
+/* Light-on-dark accents need off-white, not slate blue, for contrast. */
+:root[data-brand="guide"] .eyebrow--light,
+:root[data-brand="guide"] .home .hero__eyebrow,
+:root[data-brand="guide"] :is(.section--navy, .cta-banner) .eyebrow,
+:root[data-brand="guide"] :is(.section--navy, .cta-banner, .site-footer) .testimonial__stars {
+  color: #f3f2ee;
+}
+:root[data-brand="guide"] :is(.section--navy, .cta-banner, .site-footer) :focus-visible {
+  outline-color: #f3f2ee;
+}
+
+:root[data-brand="guide"] .home .hero__media::after {
+  background:
+    linear-gradient(90deg, rgb(11 38 64 / 0.78), rgb(11 38 64 / 0.26) 78%),
+    linear-gradient(0deg, rgb(11 38 64 / 0.85), transparent 75%);
+}
+
+/* Comparison switcher (homepage only). */
+.brand-switch {
+  position: fixed;
+  right: 0.75rem;
+  top: calc(var(--header-height) + 0.6rem);
+  z-index: 60;
+  display: flex;
+  gap: 0.25rem;
+  padding: 0.25rem;
+  font: 600 0.78rem/1 var(--font-body);
+  background: rgb(20 20 20 / 0.82);
+  border-radius: 999px;
+  box-shadow: 0 6px 18px rgb(0 0 0 / 0.25);
+}
+.brand-switch a {
+  padding: 0.5rem 0.75rem;
+  color: #fff;
+  text-decoration: none;
+  border-radius: 999px;
+}
+.brand-switch a[aria-current="true"] {
+  background: #fff;
+  color: #141414;
+}
