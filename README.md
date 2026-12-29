@@ -169,36 +169,42 @@ response times, certifications, or years in business.
 
 The form on `/request-a-consultation/` validates in the browser and sends the
 request and optional photos to a Cloudflare Worker. The Worker verifies the
-submission and forwards it to a Google Apps Script that runs under Dylan's
+submission and forwards it to a Google Apps Script that runs under the Twin Lakes Web Co.
 Google account. It saves the details and photos in one Drive folder and emails
 Dylan the folder link. Retries of the same submission reuse its folder.
 
 ### Connect Google Drive
 
-1. While signed in as Dylan, create a standalone project at
+1. While signed in as `casey@twinlakesweb.com`, create a standalone project at
    [Google Apps Script](https://script.google.com/) and copy in `intake/Code.gs`.
 2. In Project Settings, add script properties `CONSULTATION_FOLDER_ID` (the ID
    from Dylan's Website Consultations folder link), `CONSULTATION_RECIPIENT`
    (his notifications address), and `CONSULTATION_SECRET` (a unique random
    secret, for example from `openssl rand -hex 32`).
-3. Deploy a Web app that executes as Dylan and is accessible to Anyone so the
-   Worker can call it. Dylan must complete Google's authorization for Drive and
-   sending mail. Each request still needs the shared secret. Copy the deployment
+3. Deploy a Web app that executes as the Twin Lakes Web Co. account and is
+   accessible to Anyone so the Worker can call it. The deploying account must
+   complete Google's authorization for Drive and sending mail. Each request still needs the shared secret. Copy the deployment
    URL ending in `/exec`.
 4. Deploy `intake/worker.mjs` as an ES module Worker. Set the
    `CONSULTATION_SCRIPT_URL` and `CONSULTATION_SECRET` Worker secrets using the
    deployment URL and the matching script property. Bind a rate limiter as
    `CONSULTATION_LIMIT`, for example five requests per IP per minute. Keep the
    credential out of the repository and browser bundle.
-5. Test the Worker's `/consultations` endpoint with a fictional submission and
+5. Route the exact path `roughnolinlakeservices.com/consultations` to the Worker.
+   Test this endpoint with a fictional submission and
    sample photo. Check that Dylan receives an email, that Drive contains the
    details and photo, and that resending the same submission ID reuses that
    folder. Then set `formEndpoint` to the Worker URL ending in
    `/consultations`, set `formPreviewMode: false` in the intended deployment,
    and test through the browser.
 
-Leave preview mode enabled until delivery is verified. The form shows
-confirmation only after the endpoint acknowledges delivery.
+Test on the GitHub Pages preview before promoting the form to the production
+site. The form shows confirmation only after the endpoint acknowledges delivery.
+
+For handoff, deploy a copy of the Apps Script under Dylan's Google account,
+reconfigure the Worker and verify a test request before switching the live
+integration. Review ownership of existing request files separately because the
+Google account that created them remains their owner.
 
 ## Images
 

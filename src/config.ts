@@ -32,8 +32,8 @@ export const siteConfig = {
   allowProductionIndexing: false,
   // Consultation form delivery. Empty endpoint + preview mode means the
   // form validates and shows a preview notice instead of sending.
-  formEndpoint: "",
-  formPreviewMode: true,
+  formEndpoint: "https://roughnolinlakeservices.com/consultations",
+  formPreviewMode: false,
   ga4Id: "",
   searchConsoleVerification: "",
   nav: [
