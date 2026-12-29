@@ -1,16 +1,6 @@
 import { siteConfig } from "../config";
 
-/*
- * Consultation form module.
- *
- * Server stub (not implemented): siteConfig.formEndpoint should point to an
- * endpoint that accepts a multipart/form-data POST with the fields on this
- * form plus up to 5 photo files. The planned server behavior is to create a
- * Google Drive folder per submission containing the request details and the
- * uploaded photos, then notify Dylan. That endpoint does not exist yet, so
- * while siteConfig.formPreviewMode is true or formEndpoint is empty this
- * module validates the form, shows the preview state, and sends nothing.
- */
+/* <!-- Code by Twin Lakes Web Co. --> */
 
 declare global {
   interface Window {
@@ -254,8 +244,12 @@ export function initConsultationForm(): void {
     previewNotice.hidden = !previewMode;
   }
 
+  let submissionId: string | undefined;
+  let sending = false;
+
   // Clear a field's error as soon as the visitor fixes it.
   form.addEventListener("input", (event) => {
+    submissionId = undefined;
     const target = event.target;
     if (!(target instanceof HTMLElement)) return;
     const name = target.getAttribute("name");
@@ -271,6 +265,7 @@ export function initConsultationForm(): void {
     if (name === "message") setFieldError(form, null, "needs");
   });
   form.addEventListener("change", () => {
+    submissionId = undefined;
     // Radio and checkbox changes also fire input in modern browsers; this
     // keeps older engines covered without duplicating work.
     const summary = document.querySelector<HTMLElement>("[data-form-summary]");
@@ -279,8 +274,9 @@ export function initConsultationForm(): void {
     }
   });
 
-  form.addEventListener("submit", (event) => {
+  form.addEventListener("submit", async (event) => {
     event.preventDefault();
+    if (sending) return;
     setRegion("[data-form-success]", null);
     setRegion("[data-form-error]", null);
 
@@ -303,11 +299,19 @@ export function initConsultationForm(): void {
       return;
     }
 
-    void submitForm(form);
+    sending = true;
+    try {
+      submissionId ??= crypto.randomUUID();
+      if (await submitForm(form, submissionId)) submissionId = undefined;
+    } finally {
+      sending = false;
+    }
   });
 }
 
-async function submitForm(form: HTMLFormElement): Promise<void> {
+async function submitForm(form: HTMLFormElement, submissionId: string): Promise<boolean> {
+  const body = new FormData(form);
+  body.set("submissionId", submissionId);
   const submit = form.querySelector<HTMLButtonElement>("[data-form-submit]");
   const originalLabel = submit?.textContent ?? "";
   setRegion("[data-form-loading]", "Sending your request. Please wait.");
@@ -318,9 +322,9 @@ async function submitForm(form: HTMLFormElement): Promise<void> {
   try {
     const response = await fetch(siteConfig.formEndpoint, {
       method: "POST",
-      body: new FormData(form),
+      body,
     });
-    if (!response.ok) {
+    if (!response.ok || (await response.json())?.ok !== true) {
       throw new Error(`Form endpoint returned ${response.status}`);
     }
     setRegion("[data-form-loading]", null);
@@ -329,18 +333,24 @@ async function submitForm(form: HTMLFormElement): Promise<void> {
       "Thank you. Your consultation request has been sent. Dylan will reply by your preferred method.",
     );
     form.reset();
-    if (siteConfig.ga4Id && typeof window.gtag === "function") {
-      window.gtag("event", "generate_lead", {
-        event_category: "consultation",
-        event_label: "Request a consultation",
-      });
+    try {
+      if (siteConfig.ga4Id && typeof window.gtag === "function") {
+        window.gtag("event", "generate_lead", {
+          event_category: "consultation",
+          event_label: "Request a consultation",
+        });
+      }
+    } catch {
+      // Analytics does not affect delivery.
     }
+    return true;
   } catch {
     setRegion("[data-form-loading]", null);
     setRegion(
       "[data-form-error]",
       `Your request could not be sent. Please call or text ${siteConfig.phoneDisplay} or email ${siteConfig.email} and Dylan will take it from there.`,
     );
+    return false;
   } finally {
     if (submit) {
       submit.disabled = false;
