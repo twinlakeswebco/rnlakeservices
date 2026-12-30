@@ -20,14 +20,10 @@ function doPost(event) {
     lock = LockService.getScriptLock();
     if (!lock.tryLock(5000)) return reply(false);
 
-    const parent = DriveApp.getFolderById(parentId);
-    const reference = "[" + id + "] ";
-    const matching = parent.searchFolders("title contains '" + reference + "' and trashed = false");
     const date = Utilities.formatDate(new Date(), "America/Chicago", "yyyy-MM-dd");
-    const folder = matching.hasNext() ? matching.next() : parent.createFolder(
-      reference + date + " - " + safeTitle(details.name) + " - " +
-      safeTitle(details.propertyAddress || details.lake)
-    );
+    const name = date + " - " + safeTitle(details.name) + " - " +
+      safeTitle(details.propertyAddress || details.lake);
+    const folder = getConsultationFolder(parentId, id, name);
 
     photos.forEach((photo, index) => {
       const name = (index + 1) + " - " + safeTitle(photo.name);
@@ -75,4 +71,69 @@ function doPost(event) {
 
 function safeTitle(value) {
   return value.replace(/[\x00-\x1f\x7f/\\]/g, "-").trim().slice(0, 150);
+}
+
+function getConsultationFolder(parentId, id, name) {
+  const cache = CacheService.getScriptCache();
+  const key = "consultation-folder:" + id;
+  const cached = cache.get(key);
+  if (cached) return DriveApp.getFolderById(cached);
+
+  const matches = Drive.Files.list({
+    q: consultationFoldersQuery(parentId) +
+      " and appProperties has { key='consultationId' and value='" + id + "' }",
+    fields: "files(id)",
+    pageSize: 1,
+  }).files || [];
+  let folderId = matches[0]?.id;
+
+  if (!folderId) {
+    const legacy = DriveApp.getFolderById(parentId)
+      .searchFolders("title contains '[" + id + "] ' and trashed = false");
+    if (legacy.hasNext()) {
+      const folder = legacy.next();
+      folderId = folder.getId();
+      renameLegacyConsultation(folderId, folder.getName(), id);
+    } else {
+      folderId = Drive.Files.create({
+        name,
+        mimeType: "application/vnd.google-apps.folder",
+        parents: [parentId],
+        appProperties: { consultationId: id },
+      }, null, { fields: "id" }).id;
+    }
+  }
+  cache.put(key, folderId, 600);
+  return DriveApp.getFolderById(folderId);
+}
+
+function consultationFoldersQuery(parentId) {
+  return "'" + parentId + "' in parents and trashed = false" +
+    " and mimeType = 'application/vnd.google-apps.folder'";
+}
+
+function renameLegacyConsultation(folderId, title, id) {
+  Drive.Files.update({
+    name: title.slice(id.length + 3),
+    appProperties: { consultationId: id },
+  }, folderId, null, { fields: "id" });
+}
+
+// Run from the editor after upgrading an existing deployment.
+function renameLegacyConsultationFolders() {
+  const parentId = PropertiesService.getScriptProperties().getProperty("CONSULTATION_FOLDER_ID");
+  if (!parentId) throw new Error("Missing consultation folder");
+  const lock = LockService.getScriptLock();
+  lock.waitLock(5000);
+  try {
+    const folders = DriveApp.getFolderById(parentId).getFolders();
+    while (folders.hasNext()) {
+      const folder = folders.next();
+      const title = folder.getName();
+      const prefix = title.match(/^\[([a-f0-9]{8}(?:-[a-f0-9]{4}){3}-[a-f0-9]{12})\] /);
+      if (prefix) renameLegacyConsultation(folder.getId(), title, prefix[1]);
+    }
+  } finally {
+    lock.releaseLock();
+  }
 }

@@ -177,6 +177,8 @@ Dylan the folder link. Retries of the same submission reuse its folder.
 
 1. While signed in as `casey@twinlakesweb.com`, create a standalone project at
    [Google Apps Script](https://script.google.com/) and copy in `intake/Code.gs`.
+   Under Services, add **Drive API** (v3). The script stores the retry reference
+   in Drive folder metadata so the visible name can begin with the date.
 2. In Project Settings, add script properties `CONSULTATION_FOLDER_ID` (the ID
    from Dylan's Website Consultations folder link), `CONSULTATION_RECIPIENT`
    (his notifications address), and `CONSULTATION_SECRET` (a unique random
@@ -199,7 +201,8 @@ Dylan the folder link. Retries of the same submission reuse its folder.
    and test through the browser.
 
 Test on the GitHub Pages preview before promoting the form to the production
-site. The form shows confirmation only after the endpoint acknowledges delivery.
+site. To remove ID prefixes from folders created by an earlier deployment, run
+`renameLegacyConsultationFolders` from the Apps Script editor. The form shows confirmation only after the endpoint acknowledges delivery.
 
 For handoff, deploy a copy of the Apps Script under Dylan's Google account,
 reconfigure the Worker and verify a test request before switching the live
