@@ -5,6 +5,18 @@ import { siteConfig } from "../config";
 declare global {
   interface Window {
     gtag?: (...args: unknown[]) => void;
+    turnstile?: {
+      render(container: HTMLElement, options: {
+        sitekey: string;
+        action: string;
+        size: "flexible" | "compact";
+        "response-field": false;
+        callback: (token: string) => void;
+        "expired-callback": () => void;
+        "error-callback": () => boolean;
+      }): string;
+      reset(widgetId: string): void;
+    };
   }
 }
 
@@ -230,6 +242,41 @@ function setRegion(selector: string, text: string | null): void {
   el.hidden = text === null;
 }
 
+function mountTurnstile(
+  container: HTMLElement,
+  onToken: (token: string) => void,
+  onError: () => void,
+): () => void {
+  let widgetId: string | undefined;
+  const script = document.createElement("script");
+  script.src = "https://challenges.cloudflare.com/turnstile/v0/api.js?render=explicit";
+  script.async = true;
+  script.addEventListener("load", () => {
+    try {
+      widgetId = window.turnstile?.render(container, {
+        sitekey: siteConfig.turnstileSiteKey,
+        action: "consultation",
+        size: container.clientWidth < 300 ? "compact" : "flexible",
+        "response-field": false,
+        callback: onToken,
+        "expired-callback": () => onToken(""),
+        "error-callback": () => {
+          onError();
+          return true;
+        },
+      });
+      if (widgetId === undefined) onError();
+    } catch {
+      onError();
+    }
+  }, { once: true });
+  script.addEventListener("error", onError, { once: true });
+  document.head.append(script);
+  return () => {
+    if (widgetId !== undefined) window.turnstile?.reset(widgetId);
+  };
+}
+
 export function initConsultationForm(): void {
   const form = document.querySelector<HTMLFormElement>("[data-consultation-form]");
   if (!form) return;
@@ -246,13 +293,40 @@ export function initConsultationForm(): void {
 
   let submissionId: string | undefined;
   let sending = false;
+  let submitted = false;
+  let turnstileToken = "";
+  const submit = form.querySelector<HTMLButtonElement>("[data-form-submit]");
+  const captcha = form.querySelector<HTMLElement>("[data-consultation-turnstile]");
+  const originalLabel = submit?.textContent ?? "";
+  const updateButton = (): void => {
+    if (!submit) return;
+    submit.disabled = submitted || sending || (!previewMode && !turnstileToken);
+    submit.textContent = submitted ? "Submitted!" : sending ? "Sending..." : originalLabel;
+    submit.setAttribute("aria-busy", String(sending));
+  };
+  const onVerificationError = (): void => {
+    turnstileToken = "";
+    updateButton();
+    setRegion("[data-verification-error]", "The security check could not load. Try refreshing the page, or call or text Dylan.");
+  };
+  let resetTurnstile: (() => void) | undefined;
+  if (!previewMode && captcha) {
+    captcha.hidden = false;
+    resetTurnstile = mountTurnstile(captcha, (token) => {
+      turnstileToken = token;
+      updateButton();
+      if (token) setRegion("[data-verification-error]", null);
+    }, onVerificationError);
+  }
+  updateButton();
 
   // Clear a field's error as soon as the visitor fixes it.
   form.addEventListener("input", (event) => {
-    submissionId = undefined;
     const target = event.target;
     if (!(target instanceof HTMLElement)) return;
     const name = target.getAttribute("name");
+    if (!name) return;
+    submissionId = undefined;
     const key = (
       name === "name" || name === "lake" || name === "preferredReply" ||
       name === "phone" || name === "email" || name === "needs" ||
@@ -276,7 +350,7 @@ export function initConsultationForm(): void {
 
   form.addEventListener("submit", async (event) => {
     event.preventDefault();
-    if (sending) return;
+    if (sending || submitted || (!previewMode && !turnstileToken)) return;
     setRegion("[data-form-success]", null);
     setRegion("[data-form-error]", null);
 
@@ -300,34 +374,41 @@ export function initConsultationForm(): void {
     }
 
     sending = true;
+    updateButton();
     try {
       submissionId ??= crypto.randomUUID();
-      if (await submitForm(form, submissionId)) submissionId = undefined;
+      submitted = await submitForm(form, submissionId, turnstileToken);
+      if (submitted && captcha) captcha.hidden = true;
     } finally {
       sending = false;
+      turnstileToken = "";
+      updateButton();
+      if (!submitted) resetTurnstile?.();
     }
   });
 }
 
-async function submitForm(form: HTMLFormElement, submissionId: string): Promise<boolean> {
+async function submitForm(
+  form: HTMLFormElement,
+  submissionId: string,
+  turnstileToken: string,
+): Promise<boolean> {
   const body = new FormData(form);
   body.set("submissionId", submissionId);
-  const submit = form.querySelector<HTMLButtonElement>("[data-form-submit]");
-  const originalLabel = submit?.textContent ?? "";
+  body.set("cf-turnstile-response", turnstileToken);
   setRegion("[data-form-loading]", "Sending your request. Please wait.");
-  if (submit) {
-    submit.disabled = true;
-    submit.textContent = "Sending...";
-  }
   try {
     const response = await fetch(siteConfig.formEndpoint, {
       method: "POST",
       body,
     });
+    if (response.status === 403) {
+      setRegion("[data-form-error]", "The security check could not be verified. Complete the new check and try again.");
+      return false;
+    }
     if (!response.ok || (await response.json())?.ok !== true) {
       throw new Error(`Form endpoint returned ${response.status}`);
     }
-    setRegion("[data-form-loading]", null);
     setRegion(
       "[data-form-success]",
       "Thank you. Your consultation request has been sent. Dylan will reply by your preferred method.",
@@ -345,17 +426,13 @@ async function submitForm(form: HTMLFormElement, submissionId: string): Promise<
     }
     return true;
   } catch {
-    setRegion("[data-form-loading]", null);
     setRegion(
       "[data-form-error]",
       `Your request could not be sent. Please call or text ${siteConfig.phoneDisplay} or email ${siteConfig.email} and Dylan will take it from there.`,
     );
     return false;
   } finally {
-    if (submit) {
-      submit.disabled = false;
-      submit.textContent = originalLabel;
-    }
+    setRegion("[data-form-loading]", null);
   }
 }
 

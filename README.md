@@ -47,6 +47,7 @@ in a page.
 | `basePath` | URL prefix the site is served under. See Deploy below |
 | `allowProductionIndexing` | `false` ships `noindex` and a blocking robots file. Flip to `true` only at real launch |
 | `formEndpoint` | URL the consultation form posts to. Empty means no live endpoint yet |
+| `turnstileSiteKey` | Public site key for the consultation form’s Cloudflare Turnstile widget |
 | `formPreviewMode` | `true` means the form validates and shows a preview result but sends nothing |
 | `ga4Id` | Google Analytics 4 measurement ID. Empty means no analytics script ships |
 | `searchConsoleVerification` | Google Search Console verification token for the meta tag |
@@ -191,7 +192,9 @@ Dylan the folder link. Retries of the same submission reuse its folder.
    `CONSULTATION_SCRIPT_URL` and `CONSULTATION_SECRET` Worker secrets using the
    deployment URL and the matching script property. Bind a rate limiter as
    `CONSULTATION_LIMIT`, for example five requests per IP per minute. Keep the
-   credential out of the repository and browser bundle.
+   credential out of the repository and browser bundle. Set the widget's public
+   key as `turnstileSiteKey` and bind its secret to the Worker as `TURNSTILE_SECRET`.
+   The widget hostnames must cover the site environments using the handler.
 5. Route the exact path `roughnolinlakeservices.com/consultations` to the Worker.
    Test this endpoint with a fictional submission and
    sample photo. Check that Dylan receives an email, that Drive contains the

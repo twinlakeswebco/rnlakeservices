@@ -18,13 +18,25 @@ const fieldLimits = {
 const lakes = new Set(["Rough River", "Nolin River", "Nearby / unsure", "Other"]);
 const replyMethods = new Set(["Call", "Text", "Email"]);
 
-async function readSubmission(request) {
-  const length = Number(request.headers.get("Content-Length"));
-  if (!Number.isSafeInteger(length) || length < 1 || length > maxRequestBytes) {
-    return null;
+async function verifyTurnstile(token, secret, clientIp, hostname) {
+  if (typeof token !== "string" || !token || token.length > 2048) return false;
+  const body = new URLSearchParams({ secret, response: token });
+  if (clientIp) body.set("remoteip", clientIp);
+  try {
+    const response = await fetch("https://challenges.cloudflare.com/turnstile/v0/siteverify", {
+      method: "POST",
+      body,
+      signal: AbortSignal.timeout(10000),
+    });
+    if (!response.ok) return false;
+    const result = await response.json();
+    return result.success === true && result.action === "consultation" && result.hostname === hostname;
+  } catch {
+    return false;
   }
-  const form = await request.formData().catch(() => null);
-  if (!form || form.get("companyWebsite")) return null;
+}
+
+async function readSubmission(form) {
   const id = form.get("submissionId");
   if (typeof id !== "string" || !/^[a-f0-9-]{36}$/.test(id)) return null;
 
@@ -102,16 +114,27 @@ export default {
     if (new URL(request.url).pathname !== "/consultations") return respond(404);
     if (request.method !== "POST") return respond(405);
     if (!request.headers.get("Content-Type")?.startsWith("multipart/form-data;")) return respond(415);
-    if (!env.CONSULTATION_SCRIPT_URL || !env.CONSULTATION_SECRET) return respond(503);
+    if (!env.CONSULTATION_SCRIPT_URL || !env.CONSULTATION_SECRET || !env.TURNSTILE_SECRET) {
+      return respond(503);
+    }
+    const clientIp = request.headers.get("CF-Connecting-IP");
     if (env.CONSULTATION_LIMIT) {
       const { success } = await env.CONSULTATION_LIMIT.limit({
-        key: request.headers.get("CF-Connecting-IP") ?? "unknown",
+        key: clientIp ?? "unknown",
       });
       if (!success) return respond(429);
     }
 
     try {
-      const submission = await readSubmission(request);
+      const length = Number(request.headers.get("Content-Length"));
+      if (!Number.isSafeInteger(length) || length < 1 || length > maxRequestBytes) return respond(400);
+      const form = await request.formData().catch(() => null);
+      if (!form || form.get("companyWebsite")) return respond(400);
+      const verified = await verifyTurnstile(
+        form.get("cf-turnstile-response"), env.TURNSTILE_SECRET, clientIp, new URL(origin).hostname,
+      );
+      if (!verified) return respond(403);
+      const submission = await readSubmission(form);
       if (!submission) return respond(400);
       const response = await fetch(env.CONSULTATION_SCRIPT_URL, {
         method: "POST",

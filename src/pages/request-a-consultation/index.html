@@ -178,7 +178,9 @@
             <label>Leave this field blank <input name="companyWebsite" type="text" tabindex="-1" autocomplete="off"></label>
           </div>
           <p class="consultation__hint">We use the information and optional photos you provide to respond to your request. Please do not include access codes, financial information or other sensitive details. <a href="/privacy-policy/">Read our privacy policy.</a></p>
-          <button class="btn btn--primary consultation__submit" type="submit" data-form-submit>Send consultation request</button>
+          <div class="consultation__turnstile" data-consultation-turnstile hidden></div>
+          <p class="consultation__error" data-verification-error role="alert" hidden></p>
+          <button class="btn btn--primary consultation__submit" type="submit" data-form-submit disabled>Send consultation request</button>
           <p class="consultation__fallback">Prefer to talk it through? <a href="{{phoneHref}}">Call</a> or <a href="{{smsHref}}">text Dylan</a>, or <a href="mailto:{{email}}">email us</a>.</p>
           <noscript>
             <p class="consultation__fallback">This form needs JavaScript to send. Call or text {{phoneDisplay}} or email {{email}} and Dylan will take it from there.</p>

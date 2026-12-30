@@ -50,7 +50,10 @@
 .consultation__choice:focus-within{outline:3px solid var(--lake-blue,#0A538D);outline-offset:2px}
 .consultation__row{display:grid;gap:1.4rem}
 .consultation__submit{min-height:52px;justify-self:start}
-.consultation__submit[disabled]{opacity:.65;cursor:wait}
+.consultation__turnstile{width:100%;max-width:20rem;min-width:0}
+.consultation__submit:disabled,
+.consultation__submit:disabled:hover{background:#d9dde0;border-color:#d9dde0;color:#3d464d;cursor:not-allowed;transform:none;box-shadow:none}
+.consultation__submit[aria-busy="true"]{cursor:wait}
 .consultation__fallback{margin:0}
 .consultation__aside{display:grid;gap:1rem}
 .consultation__contact-actions{display:flex;flex-wrap:wrap;gap:.75rem;margin:1rem 0}

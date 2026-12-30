@@ -34,6 +34,7 @@ export const siteConfig = {
   // form validates and shows a preview notice instead of sending.
   formEndpoint: "https://roughnolinlakeservices.com/consultations",
   formPreviewMode: false,
+  turnstileSiteKey: "0x4AAAAAAHJhB_A-BF20a5cI",
   ga4Id: "",
   searchConsoleVerification: "",
   nav: [
