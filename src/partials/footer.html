@@ -61,8 +61,18 @@
   <div class="site-footer__bottom">
     <div class="wrap site-footer__bottom-inner">
       <p>&copy; 2026 {{businessName}}. All rights reserved.</p>
-      <p><a href="/privacy-policy/">Privacy policy</a></p>
+      <p><a href="/privacy-policy/">Privacy policy</a> <button type="button" class="analytics-settings" data-analytics-settings aria-controls="analytics-notice" aria-expanded="false" hidden>Analytics preferences</button></p>
       <p>Built by <a href="https://twinlakesweb.com" target="_blank" rel="noopener">Twin Lakes Web Co</a></p>
     </div>
   </div>
 </footer>
+
+<!-- Code by Twin Lakes Web Co. -->
+<aside id="analytics-notice" class="analytics-notice" data-analytics-notice aria-labelledby="analytics-title" hidden>
+  <h2 id="analytics-title">Website analytics</h2>
+  <p>May we use Google Analytics to understand how people find our website? Our consultation form works either way. <a href="/privacy-policy/">Privacy policy</a>.</p>
+  <div class="analytics-notice__actions">
+    <button type="button" class="analytics-choice" data-analytics-allow>Allow analytics</button>
+    <button type="button" class="analytics-choice" data-analytics-decline>Decline</button>
+  </div>
+</aside>

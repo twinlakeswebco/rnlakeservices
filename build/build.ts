@@ -609,12 +609,7 @@ function buildHead(
   }
   lines.push(`<link rel="stylesheet" href="${cssHref}">`);
   if (jsHref) lines.push(`<script src="${jsHref}" defer></script>`);
-  if (siteConfig.ga4Id) {
-    lines.push(
-      `<script async src="https://www.googletagmanager.com/gtag/js?id=${escapeAttr(siteConfig.ga4Id)}"></script>`,
-      `<script>window.dataLayer=window.dataLayer||[];function gtag(){dataLayer.push(arguments);}gtag('js',new Date());gtag('config','${escapeAttr(siteConfig.ga4Id)}');</script>`,
-    );
-  }
+  // Analytics initializes in the client only after an affirmative choice.
   return lines.join("\n");
 }
 

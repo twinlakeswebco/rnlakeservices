@@ -1,10 +1,10 @@
 import { siteConfig } from "../config";
+import { trackConsultationLead } from "./analytics";
 
 /* <!-- Code by Twin Lakes Web Co. --> */
 
 declare global {
   interface Window {
-    gtag?: (...args: unknown[]) => void;
     turnstile?: {
       render(container: HTMLElement, options: {
         sitekey: string;
@@ -415,12 +415,7 @@ async function submitForm(
     );
     form.reset();
     try {
-      if (siteConfig.ga4Id && typeof window.gtag === "function") {
-        window.gtag("event", "generate_lead", {
-          event_category: "consultation",
-          event_label: "Request a consultation",
-        });
-      }
+      trackConsultationLead();
     } catch {
       // Analytics does not affect delivery.
     }

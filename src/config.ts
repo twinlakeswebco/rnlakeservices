@@ -35,7 +35,7 @@ export const siteConfig = {
   formEndpoint: "https://roughnolinlakeservices.com/consultations",
   formPreviewMode: false,
   turnstileSiteKey: "0x4AAAAAAHJhB_A-BF20a5cI",
-  ga4Id: "",
+  ga4Id: "G-2FD0WMQ96G",
   searchConsoleVerification: "",
   nav: [
     {

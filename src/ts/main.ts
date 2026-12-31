@@ -9,6 +9,7 @@ import * as testimonials from "./testimonials";
 import * as filters from "./filters";
 import * as lakeMaps from "./lake-maps";
 import * as form from "./form";
+import * as analytics from "./analytics";
 import * as stickyBar from "./sticky-bar";
 
 type InitFn = () => void;
@@ -40,6 +41,7 @@ function start(): void {
   run("testimonials", testimonials as Record<string, unknown>, "initTestimonials");
   run("filters", filters as Record<string, unknown>, "initFilters");
   run("lake-maps", lakeMaps as Record<string, unknown>, "initLakeMaps");
+  run("analytics", analytics as Record<string, unknown>, "initAnalytics");
   run("form", form as Record<string, unknown>, "initForm");
   run("sticky-bar", stickyBar as Record<string, unknown>, "initStickyBar");
 }
