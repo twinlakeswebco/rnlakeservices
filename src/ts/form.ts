@@ -281,15 +281,7 @@ export function initConsultationForm(): void {
   const form = document.querySelector<HTMLFormElement>("[data-consultation-form]");
   if (!form) return;
 
-  const previewNotice = document.querySelector<HTMLElement>(
-    "[data-form-preview-notice]",
-  );
-  const previewMode = siteConfig.formPreviewMode || !siteConfig.formEndpoint;
-  if (previewNotice) {
-    // The notice text ships in the markup for no-JS readers. Keep it visible
-    // only while the form truly cannot send.
-    previewNotice.hidden = !previewMode;
-  }
+  const deliveryUnavailable = siteConfig.formPreviewMode || !siteConfig.formEndpoint;
 
   let submissionId: string | undefined;
   let sending = false;
@@ -300,7 +292,7 @@ export function initConsultationForm(): void {
   const originalLabel = submit?.textContent ?? "";
   const updateButton = (): void => {
     if (!submit) return;
-    submit.disabled = submitted || sending || (!previewMode && !turnstileToken);
+    submit.disabled = submitted || sending || (!deliveryUnavailable && !turnstileToken);
     submit.textContent = submitted ? "Submitted!" : sending ? "Sending..." : originalLabel;
     submit.setAttribute("aria-busy", String(sending));
   };
@@ -310,7 +302,7 @@ export function initConsultationForm(): void {
     setRegion("[data-verification-error]", "The security check could not load. Try refreshing the page, or call or text Dylan.");
   };
   let resetTurnstile: (() => void) | undefined;
-  if (!previewMode && captcha) {
+  if (!deliveryUnavailable && captcha) {
     captcha.hidden = false;
     resetTurnstile = mountTurnstile(captcha, (token) => {
       turnstileToken = token;
@@ -350,7 +342,7 @@ export function initConsultationForm(): void {
 
   form.addEventListener("submit", async (event) => {
     event.preventDefault();
-    if (sending || submitted || (!previewMode && !turnstileToken)) return;
+    if (sending || submitted || (!deliveryUnavailable && !turnstileToken)) return;
     setRegion("[data-form-success]", null);
     setRegion("[data-form-error]", null);
 
@@ -361,14 +353,13 @@ export function initConsultationForm(): void {
     }
     clearErrors(form);
 
-    if (previewMode) {
-      if (previewNotice) previewNotice.hidden = false;
+    if (deliveryUnavailable) {
       setRegion(
-        "[data-form-success]",
-        `Preview only, nothing is sent. Your request looks complete. To reach Dylan now, call or text ${siteConfig.phoneDisplay}.`,
+        "[data-form-error]",
+        `Online consultation requests are currently unavailable. Please call or text ${siteConfig.phoneDisplay} or email ${siteConfig.email}.`,
       );
       document
-        .querySelector<HTMLElement>("[data-form-success]")
+        .querySelector<HTMLElement>("[data-form-error]")
         ?.scrollIntoView({ block: "nearest" });
       return;
     }
