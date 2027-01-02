@@ -166,6 +166,13 @@ first. Every service page carries the examples, not limits line. Small
 requests welcome. No hedging, no em dashes, no invented facts, prices,
 response times, certifications, or years in business.
 
+## LLM files
+
+`public/llms.txt` (overview and key links) and `public/llms-full.txt` (full
+business and website content) are copied to the site root as written. They do
+not use config placeholders. When contact details, services, communities,
+project stories, or FAQs change on a page, update these files too.
+
 ## Consultation form
 
 The form on `/request-a-consultation/` validates in the browser and sends the
