@@ -29,7 +29,7 @@ export const siteConfig = {
   basePath: "/rnlakeservices",
   // Flip to true only at production launch: enables canonical tags,
   // index,follow robots meta, and an allow-all robots.txt.
-  allowProductionIndexing: false,
+  allowProductionIndexing: true,
   // Consultation form delivery. Empty endpoint + preview mode means the
   // form validates and shows a preview notice instead of sending.
   formEndpoint: "https://roughnolinlakeservices.com/consultations",
