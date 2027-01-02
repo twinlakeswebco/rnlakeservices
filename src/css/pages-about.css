@@ -46,7 +46,9 @@
  
 /* Owner and team portraits */
 .about__owner-portrait{width:100%;max-width:440px;justify-self:center}
-.about__owner-portrait img,.about__team--portraits img{aspect-ratio:4/5;object-fit:cover;object-position:center}
+.about__team--portraits img{aspect-ratio:4/5;object-fit:cover;object-position:center}
+/* Preserve the full owner portrait instead of applying the editorial landscape crop. */
+.about .editorial .about__owner-portrait img{aspect-ratio:auto;height:auto;object-fit:contain;object-position:center top}
 .about__portrait-note{display:block;margin-top:.25rem;font-size:.8rem;font-weight:400;color:var(--slate,#40586B)}
 .about__team-intro{margin-top:clamp(2.5rem,6vw,4rem)}
 .about__team-intro>p:not(.about__portrait-note){max-width:44rem}
