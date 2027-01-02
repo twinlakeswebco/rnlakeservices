@@ -55,4 +55,8 @@
 .about__team--portraits{grid-template-columns:repeat(2,minmax(0,1fr));gap:clamp(.8rem,3vw,1.75rem);max-width:740px;margin-top:1.5rem}
 .about__team--portraits .about__member{min-width:0}
 .about__team--portraits .about__member-name{font-size:clamp(1.1rem,2.1vw,1.5rem);font-weight:700;color:var(--navy,#082744)}
-@media (max-width:359px){.about__team--portraits{grid-template-columns:1fr}}
+.about__team--portraits .about__member-name{margin:0}
+.about__team--portraits figcaption{font-size:1rem}
+.about__team--portraits figcaption p{margin:.75rem 0 0}
+.about__team--portraits .about__member-title{margin-top:.15rem;font-weight:600;color:var(--navy,#082744)}
+@media (max-width:639px){.about__team--portraits{grid-template-columns:1fr;gap:2.5rem;max-width:26rem}}
