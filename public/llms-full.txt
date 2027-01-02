@@ -2,7 +2,10 @@
 
 > Locally owned lake house management, concierge, maintenance, and improvement company serving privately owned homes around Rough River Lake and Nolin River Lake, Kentucky. Founded and owned by Dylan Mahurin.
 
-This file brings together the public content of https://roughnolinlakeservices.com/. A shorter overview is at https://roughnolinlakeservices.com/llms.txt.
+This file brings together the public content of the company website.
+
+- Website: https://roughnolinlakeservices.com/
+- Shorter overview: https://roughnolinlakeservices.com/llms.txt
 
 ## Business identity and contact
 
